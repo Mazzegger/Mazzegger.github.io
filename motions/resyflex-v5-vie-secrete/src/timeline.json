@@ -1,0 +1,30 @@
+{
+ "fps": 30, "width": 1080, "height": 1920, "duration": 49.0,
+ "bpm": 116.08, "beat": 0.5169, "bar0": 0.237, "bar": 2.0676,
+ "music": {"file": "music_466_games_worldbeat.wav", "title": "Games Worldbeat — Bernardo R. (Mixkit)",
+   "parts": [[0.0, 0.0, 43.657], [43.657, 97.414, 49.0]], "xfade": 0.06, "fadeOut": [47.4, 49.0]},
+ "ev": {
+  "title": [0.35, 2.05], "tap": 2.305, "seed": 2.45, "born": 4.372, "eyes": 4.75,
+  "go1": 6.44, "arrive1": 7.95, "deliver": 8.507, "wait": [9.0, 12.45], "accept": 12.643, "joy": 13.0,
+  "go2": 13.55, "arrive2": 14.6, "confirm": 14.71,
+  "pay": 16.778, "coins": 17.3, "shield": 17.811, "attach": 18.845,
+  "goQR": 19.9, "atQR": 20.75, "forge": [20.913, 22.3], "jump": 22.45, "stamp": 22.981, "qrFly": [23.3, 24.3],
+  "journey": [25.048, 29.183], "scan": 29.70, "scanOK": 30.217,
+  "release": 31.251, "pop": 31.85, "wallet": 32.35,
+  "keys": 33.319, "carry": [33.8, 34.95], "keysLand": 35.15, "happy": 35.386, "dissolve": [35.95, 37.0],
+  "pull": [37.454, 41.3], "run": [37.6, 40.9], "words": [37.97, 39.004, 40.038, 40.80],
+  "converge": [40.95, 41.589], "rebirth": 41.589, "wordmark": 42.1, "url": 42.85, "phone": 43.35, "wink": 45.724, "fade": [47.6, 49.0]
+ },
+ "caps": [
+  [4.75, 6.3, "01", "Elle naît de votre demande."],
+  [8.1, 9.6, "02", "Elle apporte la demande au propriétaire."],
+  [9.7, 12.55, "03", "Elle attend sa réponse."],
+  [13.6, 16.6, "04", "Elle revient avec la confirmation."],
+  [16.9, 19.8, "05", "Elle protège votre acompte."],
+  [20.9, 24.8, "06", "Elle fabrique votre QR Code."],
+  [25.15, 29.0, "07", "Elle vous accompagne jusqu'à la résidence."],
+  [29.25, 31.1, "08", "Elle déclenche le scan."],
+  [31.3, 33.2, "09", "Elle débloque l'acompte."],
+  [33.4, 37.2, "10", "Les clés sont remises… elle s'efface."]
+ ]
+}
