@@ -1,0 +1,104 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration": 51.0,
+ "bpm": 128,
+ "music": {
+  "file": "music_543_a_new_life.wav",
+  "title": "A New Life — Eugenio Mininni (Mixkit)",
+  "delay": 0.19,
+  "drop": 25.3,
+  "fadeOut": [
+   49.4,
+   51.0
+  ]
+ },
+ "worlds": {
+  "space": [
+   0,
+   9.45
+  ],
+  "map": [
+   9.25,
+   21.95
+  ],
+  "city1": [
+   21.7,
+   33.5
+  ],
+  "room": [
+   33.4,
+   40.35
+  ],
+  "city2": [
+   40.25,
+   51.0
+  ]
+ },
+ "ev": {
+  "cap1": 0.8,
+  "ciGlow": 4.6,
+  "capCI": 5.3,
+  "diveStart": 7.4,
+  "globeFlash": 9.25,
+  "form": [
+   10.0,
+   12.6
+  ],
+  "solid": 12.6,
+  "beams": [
+   13.6,
+   14.0,
+   14.4,
+   14.8,
+   15.2,
+   15.6,
+   16.0
+  ],
+  "capCities": 16.4,
+  "toAbidjan": 18.0,
+  "capAbidjan": 19.4,
+  "glowFill": [
+   21.1,
+   21.95
+  ],
+  "blueprint": 21.95,
+  "capQuartiers": 22.8,
+  "drop": 25.3,
+  "rise": [
+   25.3,
+   26.9
+  ],
+  "capCity": [
+   26.6,
+   28.2
+  ],
+  "heroLight": 31.0,
+  "badge": 31.25,
+  "push": [
+   31.7,
+   33.45
+  ],
+  "room": 33.45,
+  "holo": [
+   34.5,
+   35.95,
+   37.4
+  ],
+  "welcome": 38.8,
+  "pull": [
+   40.3,
+   45.4
+  ],
+  "night": [
+   41.5,
+   45.0
+  ],
+  "reveal": 45.46,
+  "wordmark": 46.3,
+  "url": 47.0,
+  "phone": 47.6,
+  "fade": 49.8
+ }
+}
