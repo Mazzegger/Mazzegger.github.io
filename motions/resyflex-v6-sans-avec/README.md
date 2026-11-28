@@ -1,6 +1,8 @@
 # Film publicitaire ResyFlex v6 — « Sans ResyFlex / Avec ResyFlex »
 
-Vidéo verticale **1 min 44**, 1080×1920, 30 i/s : [`ResyFlex_SansAvec.mp4`](ResyFlex_SansAvec.mp4).
+Deux formats, 1 min 44, 30 i/s :
+- **vertical 9:16** (1080×1920, réseaux sociaux) : [`ResyFlex_SansAvec.mp4`](ResyFlex_SansAvec.mp4) ;
+- **horizontal 16:9** (1920×1080, YouTube) : [`ResyFlex_SansAvec_16x9.mp4`](ResyFlex_SansAvec_16x9.mp4). Même film, même son ; dans chaque moitié le personnage passe à gauche et le téléphone à droite, côte à côte.
 
 **Écran partagé permanent** : à gauche 🔴 *Sans ResyFlex*, à droite 🟢 *Avec ResyFlex*. Le même voyageur part de la même situation, mais les deux histoires divergent. Tout est calé au mot près sur la voix off fournie (ElevenLabs, « Adrien »), transcrite avec horodatage. Les sous-titres suivent la voix, mot courant surligné. La moitié qui parle est éclairée ; l'autre reste visible, assombrie, et continue de jouer son contrepoint.
 
@@ -34,6 +36,7 @@ La durée (1 min 44 au lieu de 60 à 90 s) est celle de la voix off, qui dure 10
 npm install
 npm run sounds && npm run audio
 npm run studio
-npm run render
+npm run render            # 9:16
+npm run render:youtube    # 16:9
 ```
-`src/kit.tsx` : tous les instants (calés sur la voix). `src/sides.tsx` : les deux histoires. `src/people.tsx` : les personnages (expressions, gestes). `src/phone.tsx` : les écrans. `src/Film.tsx` : écran partagé, sous-titres, final. `src/captions.json` : la transcription horodatée.
+`src/kit.tsx` : tous les instants (calés sur la voix). `src/sides.tsx` : les deux histoires. `src/people.tsx` : les personnages (expressions, gestes). `src/phone.tsx` : les écrans. `src/Film.tsx` : écran partagé, sous-titres, final (mises en page portrait et paysage). `src/yt.tsx` : la version 16:9. `src/captions.json` : la transcription horodatée.

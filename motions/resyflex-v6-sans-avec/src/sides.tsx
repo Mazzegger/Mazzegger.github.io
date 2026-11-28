@@ -35,9 +35,13 @@ const Stamp: React.FC<{t: number; a: number; b: number; text: string; color: str
   </div>;
 };
 const CHAR_Y = 210, PH_X = 80, PH_Y = 712;
+export const LEFT_BG = 'linear-gradient(180deg,#3d424e 0%,#272a32 55%,#1b1d23 100%)', RIGHT_BG = 'linear-gradient(180deg,#fff4e6 0%,#ffe3c4 55%,#ffd2a6 100%)';
+export const TENSION_BG = 'radial-gradient(circle at 50% 110%, rgba(239,68,68,0.55), rgba(239,68,68,0) 65%)';
+export const tensionAt = (t: number) => Math.max(win(t, 47, 55.2, 0.8, 0.6), win(t, 68, 97.5, 1.0, 0.5)) * (0.55 + 0.45 * Math.sin(t * 3.4));
+export const darkAt = (t: number) => eInOut(prog(t, T.dark, 96.5));
 
 // ================================================================== GAUCHE
-export const Left: React.FC<{t: number}> = ({t}) => {
+export const Left: React.FC<{t: number; bare?: boolean}> = ({t, bare}) => {
   const tMood: [number, Mood][] = [[0, 'neutral'], [9.4, 'neutral'], [13.6, 'worried'], [15.0, 'neutral'], [16.3, 'worried'], [37.0, 'sad'], [41.2, 'frustrated'], [45.0, 'neutral'], [47.3, 'worried'], [53.7, 'surprised'], [54.4, 'worried'], [65.2, 'smile'], [68.4, 'surprised'], [70.8, 'angry'], [73.4, 'worried'], [81.2, 'sad'], [87.8, 'frustrated']];
   const tPose: [number, Pose][] = [[0, 'hold'], [12.3, 'phoneEar'], [14.5, 'hold'], [17.5, 'headHand'], [19.2, 'hold'], [37.1, 'headHand'], [38.8, 'hold'], [53.8, 'headHand'], [55.2, 'hold'], [65.2, 'none'], [70.8, 'present'], [72.6, 'hold'], [87.8, 'none']];
   const oMood: [number, Mood][] = [[0, 'neutral'], [68.2, 'suspicious'], [73.0, 'frustrated'], [81.0, 'angry'], [87.8, 'suspicious']];
@@ -50,8 +54,8 @@ export const Left: React.FC<{t: number}> = ({t}) => {
   const dark = eInOut(prog(t, T.dark, 96.5));
   const tv = <Person who="traveler" m={moodAt(tMood, t)} blink={blinkAt(t, 1)} look={t > 65 && t < 87.8 ? [0.8, 0] : [0, 0.6]} pose={poseAt(tPose, t)} sweat={sweat} size={400} />;
   const ow = <Person who="owner" m={moodAt(oMood, t)} blink={blinkAt(t, 4)} look={[0.8, 0]} pose={poseAt(oPose, t)} size={400} flip />;
-  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: 'linear-gradient(180deg,#3d424e 0%,#272a32 55%,#1b1d23 100%)'}}>
-    <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 110%, rgba(239,68,68,0.55), rgba(239,68,68,0) 65%)', opacity: tension}} />
+  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: bare ? 'transparent' : LEFT_BG}}>
+    {bare ? null : <div style={{position: 'absolute', inset: 0, background: TENSION_BG, opacity: tension}} />}
     {/* personnages */}
     <Abs x={lerp(70, -40, duo)} y={CHAR_Y + lerp(0, 90, duo)} style={{transform: `scale(${lerp(1, 0.62, duo)})`, transformOrigin: '0 0'}}>{tv}</Abs>
     {duo > 0 ? <Abs x={lerp(560, 250, duo)} y={CHAR_Y + 90} style={{transform: 'scale(0.62)', transformOrigin: '0 0'}}>{ow}</Abs> : null}
@@ -84,13 +88,13 @@ export const Left: React.FC<{t: number}> = ({t}) => {
     </Phone>
     <Stamp t={t} a={T.classic} b={10.2} text={'RÉSERVATION\nCLASSIQUE'} color={C.red} y={530} />
     {/* l'écran devient sombre */}
-    <div style={{position: 'absolute', inset: 0, background: '#07080b', opacity: dark * 0.82}} />
+    {bare ? null : <div style={{position: 'absolute', inset: 0, background: '#07080b', opacity: dark * 0.82}} />}
   </div>;
 };
 
 // ================================================================== DROITE
 const LINK_PHONES: [number, number][] = [[18, 700], [282, 700]];
-export const Right: React.FC<{t: number}> = ({t}) => {
+export const Right: React.FC<{t: number; bare?: boolean}> = ({t, bare}) => {
   const tMood: [number, Mood][] = [[0, 'neutral'], [21.4, 'smile'], [40.6, 'happy'], [44.8, 'smile'], [56.4, 'happy'], [60.5, 'smile'], [65.2, 'smile'], [68.8, 'happy'], [70.6, 'smile'], [74.7, 'happy'], [76.0, 'smile'], [83.6, 'happy'], [87.8, 'happy']];
   const tPose: [number, Pose][] = [[0, 'hold'], [42.6, 'thumb'], [44.6, 'hold'], [65.2, 'none'], [70.64, 'present'], [74.8, 'none'], [84.0, 'thumb'], [86.6, 'none'], [87.8, 'none'], [92.5, 'thumb']];
   const gMood: [number, Mood][] = [[0, 'smile'], [33.0, 'neutral'], [36.0, 'smile'], [38.3, 'happy'], [40, 'smile'], [68.66, 'happy'], [71, 'smile'], [74.7, 'happy'], [76.5, 'smile'], [83.4, 'happy']];
@@ -106,7 +110,7 @@ export const Right: React.FC<{t: number}> = ({t}) => {
   const ge = (flip: boolean) => <Person who="manager" m={moodAt(gMood, t)} blink={blinkAt(t, 5)} look={[flip ? 0.8 : 0, flip ? 0 : 0.6]} pose={poseAt(gPose, t)} size={400} flip={flip} />;
   const keysK = eInOut(prog(t, T.keys + 0.1, T.keys + 0.9));
   const two = eOut(prog(t, 88.0, 88.6));
-  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: 'linear-gradient(180deg,#fff4e6 0%,#ffe3c4 55%,#ffd2a6 100%)'}}>
+  return <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: bare ? 'transparent' : RIGHT_BG}}>
     <div style={{position: 'absolute', left: -120, top: 80, width: 520, height: 520, borderRadius: 400, background: 'radial-gradient(circle, rgba(255,255,255,0.75), rgba(255,255,255,0))'}} />
     {/* décor de l'arrivée : l'entrée de la résidence */}
     {duo > 0 ? <div style={{position: 'absolute', left: 0, top: 150, width: 540, height: 500, opacity: duo}}>
