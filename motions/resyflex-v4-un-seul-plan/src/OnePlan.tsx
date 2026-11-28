@@ -39,11 +39,11 @@ const Title: React.FC<{text: string; t0: number; t1: number; y: number; size?: n
 const CityLabels: React.FC = () => {
   const t = useT(); if (!inW(t, 'map') || t > E.toAbidjan + 0.8) return null;
   const {p, l, fov} = camAt(MAP_KEYS, t); const fade = 1 - prog(t, E.toAbidjan, E.toAbidjan + 0.7);
-  const off: Record<string, [number, number]> = {'Abidjan': [-150, 10], 'Bingerville': [28, -48], 'Grand-Bassam': [36, 14], 'San-Pedro': [-80, 26], 'Korhogo': [24, -10], 'Boundiali': [-180, -10], 'Grand-Lahou': [-100, 46]};
+  const off: Record<string, [number, number]> = {'Abidjan': [-150, -62], 'Bingerville': [-30, -104], 'Grand-Bassam': [-170, 30], 'San-Pedro': [-80, 26], 'Korhogo': [24, -10], 'Boundiali': [-180, -10], 'Grand-Lahou': [-120, 64]};
   return <>{CITY_ORDER.map((c, i) => {
     if (t < E.beams[i] + 0.15) return null; const [x, y] = (GEO as any).civ.cities[c]; const [sx, sy] = project([x, MAP_TOP + 0.05, -y], p, l, fov);
     const k = eOut(prog(t, E.beams[i] + 0.15, E.beams[i] + 0.6)); const [dx, dy] = off[c];
-    return <div key={c} style={{position: 'absolute', left: sx + dx, top: sy + dy - 18, opacity: k * fade, fontFamily: SANS, fontWeight: 600, fontSize: 30, letterSpacing: 3, color: WHITE,
+    return <div key={c} style={{position: 'absolute', left: sx + dx, top: sy + dy - 18, opacity: k * fade, fontFamily: SANS, fontWeight: 600, fontSize: 26, letterSpacing: 2, color: WHITE,
       textTransform: 'uppercase', textShadow: '0 2px 10px rgba(0,0,0,0.95)', whiteSpace: 'nowrap'}}>{c}</div>;
   })}</>;
 };
@@ -136,6 +136,7 @@ export const OnePlan: React.FC = () => {
     <Title text="Sept villes." t0={E.capCities} t1={17.8} y={270} size={100} />
     <Title text="RÉSIDENCES VÉRIFIÉES SUR PLACE" t0={E.capCities + 0.5} t1={17.8} y={395} size={28} serif={false} italic={false} track={10} stagger={0.02} weight={600} color={GOLD} />
     <Title text="Abidjan" t0={E.capAbidjan} t1={21.0} y={290} size={130} />
+    {(() => { const k = prog(useT(), E.blueprint, E.blueprint + 0.6) * (1 - prog(useT(), 24.9, 25.6)); return k > 0 ? <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(0,0,0,${0.8 * k}) 0%, rgba(0,0,0,${0.55 * k}) 28%, transparent 45%)`}} /> : null; })()}
     <Title text="COCODY · RIVIERA · ANGRÉ" t0={E.capQuartiers} t1={24.9} y={330} size={30} serif={false} italic={false} track={12} stagger={0.025} weight={600} color={GOLD} />
     <Title text="Votre prochaine adresse" t0={E.capCity[0]} t1={30.6} y={250} size={84} />
     <Title text="vous attend." t0={E.capCity[1]} t1={30.6} y={350} size={84} color={GOLD} />
