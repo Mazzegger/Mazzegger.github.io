@@ -1,0 +1,4 @@
+# GitHub Pages : le code source des applications n'est pas publié comme pages du site.
+exclude:
+  - apps
+  - codemagic.yaml

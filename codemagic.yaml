@@ -1,0 +1,53 @@
+# Compilation iPhone de l'application Awalé sur Codemagic (Mac dans le cloud).
+# Voir apps/awale/PUBLIER.md, section 4.
+workflows:
+  awale-ios:
+    name: Awalé iOS
+    working_directory: apps/awale
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: awale_asc
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.mazzegger.awale
+    scripts:
+      - name: Dépendances
+        script: flutter pub get
+      - name: Tests
+        script: flutter test
+      - name: Profils de signature
+        script: xcode-project use-profiles
+      - name: Compilation
+        script: |
+          flutter build ipa --release \
+            --dart-define=REAL_ADS=true \
+            --build-number=$BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  awale-android:
+    name: Awalé Android (APK de test)
+    working_directory: apps/awale
+    instance_type: linux_x2
+    max_build_duration: 30
+    environment:
+      flutter: stable
+    scripts:
+      - name: Dépendances et tests
+        script: |
+          flutter pub get
+          flutter test
+      - name: Compilation
+        script: flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
