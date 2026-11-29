@@ -302,16 +302,22 @@ class SeedPainter extends CustomPainter {
     final w = size.width * 0.78, h = size.height * 0.64;
     canvas.save();
     canvas.translate(c.dx, c.dy);
-    // Ombre.
+    // Ombre (dégradé radial : bien moins coûteux qu'un flou).
+    final sh = Rect.fromCenter(
+      center: Offset(lifted ? 3 : 1.2, lifted ? 5 : 2.2),
+      width: w * (lifted ? 1.35 : 1.2),
+      height: h * (lifted ? 1.45 : 1.3),
+    );
     canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(lifted ? 3 : 1.2, lifted ? 5 : 2.2),
-        width: w,
-        height: h,
-      ),
+      sh,
       Paint()
-        ..color = Colors.black.withValues(alpha: lifted ? 0.32 : 0.42)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, lifted ? 3.5 : 1.6),
+        ..shader = RadialGradient(
+          colors: [
+            Colors.black.withValues(alpha: lifted ? 0.34 : 0.45),
+            Colors.black.withValues(alpha: 0),
+          ],
+          stops: const [0.45, 1],
+        ).createShader(sh),
     );
     canvas.rotate(angle);
     final rect = Rect.fromCenter(center: Offset.zero, width: w, height: h);

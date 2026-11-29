@@ -372,9 +372,26 @@ class _GameScreenState extends State<GameScreen> {
             ),
           ),
           IconButton(
+            tooltip: AppSettings.instance.music
+                ? 'Couper la musique'
+                : 'Activer la musique',
+            icon: Icon(
+              AppSettings.instance.music
+                  ? Icons.music_note_rounded
+                  : Icons.music_off_rounded,
+              color: t.ink,
+            ),
+            onPressed: () {
+              setState(
+                () => AppSettings.instance.update((s) => s.music = !s.music),
+              );
+              SoundService.instance.syncMusic();
+            },
+          ),
+          IconButton(
             tooltip: AppSettings.instance.sound
-                ? 'Couper le son'
-                : 'Activer le son',
+                ? 'Couper les effets sonores'
+                : 'Activer les effets sonores',
             icon: Icon(
               AppSettings.instance.sound
                   ? Icons.volume_up_rounded

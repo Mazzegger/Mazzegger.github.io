@@ -26,13 +26,22 @@ class WarmBackground extends StatelessWidget {
           colors: c,
         ),
       ),
-      child: CustomPaint(
-        painter: _DiamondPattern(
-          c.last.computeLuminance() > 0.4
-              ? Colors.black.withValues(alpha: 0.035)
-              : Colors.white.withValues(alpha: 0.04),
-        ),
-        child: child,
+      child: Stack(
+        children: [
+          // Motif dans sa propre couche : jamais redessiné pendant le jeu.
+          Positioned.fill(
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: _DiamondPattern(
+                  c.last.computeLuminance() > 0.4
+                      ? Colors.black.withValues(alpha: 0.035)
+                      : Colors.white.withValues(alpha: 0.04),
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(child: child),
+        ],
       ),
     );
   }

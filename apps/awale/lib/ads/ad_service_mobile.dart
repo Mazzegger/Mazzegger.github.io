@@ -4,6 +4,7 @@ import 'dart:io' show Platform;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../services/sound.dart';
 import 'ad_ids.dart';
 import 'ad_service.dart';
 
@@ -128,8 +129,10 @@ class AdMobService implements AdService {
     _interstitial = null;
     _breaksSinceLast = 0;
     _lastShown = DateTime.now();
+    SoundService.instance.suspendMusic();
     await ad.show();
     await closed.future.timeout(const Duration(minutes: 2), onTimeout: () {});
+    SoundService.instance.resumeMusic();
     _loadInterstitial();
   }
 
@@ -179,8 +182,10 @@ class AdMobService implements AdService {
       },
     );
     _rewarded = null;
+    SoundService.instance.suspendMusic();
     await ad.show(onUserEarnedReward: (_, _) => earned = true);
     await closed.future.timeout(const Duration(minutes: 3), onTimeout: () {});
+    SoundService.instance.resumeMusic();
     _loadRewarded();
     return earned;
   }

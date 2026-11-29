@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../ads/ad_service.dart';
 import '../config.dart';
 import '../services/settings.dart';
+import '../services/sound.dart';
 import '../theme/app_theme.dart';
 import 'widgets/common.dart';
 
@@ -50,7 +51,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             _Section('Jeu', [
               SwitchListTile(
-                title: const Text('Sons'),
+                title: const Text('Musique'),
+                secondary: const Icon(Icons.music_note_rounded),
+                value: s.music,
+                onChanged: (v) {
+                  _set((x) => x.music = v);
+                  SoundService.instance.syncMusic();
+                },
+              ),
+              SwitchListTile(
+                title: const Text('Effets sonores'),
                 secondary: const Icon(Icons.volume_up_rounded),
                 value: s.sound,
                 onChanged: (v) => _set((x) => x.sound = v),

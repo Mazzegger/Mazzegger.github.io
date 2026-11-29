@@ -69,6 +69,7 @@ class AppSettings extends ChangeNotifier {
   }
 
   bool sound = true;
+  bool music = true;
   bool haptics = true;
   bool showMoves = true;
   AnimSpeed speed = AnimSpeed.normal;
@@ -87,6 +88,7 @@ class AppSettings extends ChangeNotifier {
 
   void _read() {
     sound = _p.getBool('sound') ?? true;
+    music = _p.getBool('music') ?? true;
     haptics = _p.getBool('haptics') ?? true;
     showMoves = _p.getBool('showMoves') ?? true;
     speed =
@@ -122,6 +124,7 @@ class AppSettings extends ChangeNotifier {
 
   void _write() {
     _p.setBool('sound', sound);
+    _p.setBool('music', music);
     _p.setBool('haptics', haptics);
     _p.setBool('showMoves', showMoves);
     _p.setString('speed', speed.name);

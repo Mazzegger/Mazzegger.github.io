@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,8 +26,9 @@ Future<void> main() async {
     ),
   );
   await AppSettings.load();
-  await SoundService.instance.init();
   runApp(const AwaleApp());
+  // Sons et musique chargés en arrière-plan : l'accueil s'affiche tout de suite.
+  unawaited(SoundService.instance.init());
   // Consentement (RGPD) puis pubs, une fois l'interface affichée.
   WidgetsBinding.instance.addPostFrameCallback(
     (_) => AdService.instance.init(),

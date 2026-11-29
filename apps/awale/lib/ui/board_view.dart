@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -34,7 +36,21 @@ class _BoardViewState extends State<BoardView>
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1400),
-  )..repeat(reverse: true);
+  );
+
+  /// La pulsation ne tourne que s'il y a quelque chose à faire briller :
+  /// pas de redessin permanent quand l'ordinateur joue.
+  void _setPulsing(bool on) {
+    if (on == _pulse.isAnimating) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (on && !_pulse.isAnimating) {
+        _pulse.repeat(reverse: true);
+      } else if (!on && _pulse.isAnimating) {
+        _pulse.stop();
+      }
+    });
+  }
 
   @override
   void dispose() {
@@ -49,12 +65,14 @@ class _BoardViewState extends State<BoardView>
         final w = BoardGeometry.widthFitting(box.biggest);
         final g = BoardGeometry(Size(w, box.maxHeight));
         return Center(
-          child: SizedBox(
-            width: w,
-            height: g.size.height,
-            child: ListenableBuilder(
-              listenable: widget.controller,
-              builder: (context, _) => _stack(g),
+          child: RepaintBoundary(
+            child: SizedBox(
+              width: w,
+              height: g.size.height,
+              child: ListenableBuilder(
+                listenable: widget.controller,
+                builder: (context, _) => _stack(g),
+              ),
             ),
           ),
         );
@@ -70,6 +88,7 @@ class _BoardViewState extends State<BoardView>
     final playable = AppSettings.instance.showMoves
         ? c.playableNow.toSet()
         : <int>{};
+    _setPulsing(playable.isNotEmpty || c.hintPit != null);
 
     final children = <Widget>[
       Positioned.fill(
@@ -77,17 +96,19 @@ class _BoardViewState extends State<BoardView>
       ),
       Positioned.fill(
         child: IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _pulse,
-            builder: (context, _) => CustomPaint(
-              painter: _HighlightPainter(
-                g: g,
-                theme: t,
-                pulse: _pulse.value,
-                playable: playable,
-                hint: c.hintPit,
-                last: c.lastPit,
-                flash: c.flashPits,
+          child: RepaintBoundary(
+            child: AnimatedBuilder(
+              animation: _pulse,
+              builder: (context, _) => CustomPaint(
+                painter: _HighlightPainter(
+                  g: g,
+                  theme: t,
+                  pulse: _pulse.value,
+                  playable: playable,
+                  hint: c.hintPit,
+                  last: c.lastPit,
+                  flash: c.flashPits,
+                ),
               ),
             ),
           ),
@@ -160,12 +181,16 @@ class _BoardViewState extends State<BoardView>
           width: size * 1.24,
           height: size,
           child: IgnorePointer(
-            child: CustomPaint(
-              painter: SeedPainter(
-                color,
-                t.seedHighlight,
-                angle,
-                lifted: lifted,
+            // Chaque graine a sa propre couche : en mouvement, elle est
+            // simplement déplacée, sans être redessinée.
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: SeedPainter(
+                  color,
+                  t.seedHighlight,
+                  angle,
+                  lifted: lifted,
+                ),
               ),
             ),
           ),
@@ -250,9 +275,15 @@ class _HighlightPainter extends CustomPainter {
         _oval(r),
         Paint()
           ..style = PaintingStyle.stroke
+          ..strokeWidth = 7
+          ..color = theme.glow.withValues(alpha: 0.10 + 0.12 * pulse),
+      );
+      canvas.drawRRect(
+        _oval(r),
+        Paint()
+          ..style = PaintingStyle.stroke
           ..strokeWidth = 2.4
-          ..color = theme.glow.withValues(alpha: 0.45 + 0.4 * pulse)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.solid, 3),
+          ..color = theme.glow.withValues(alpha: 0.5 + 0.4 * pulse),
       );
     }
     if (last != null) {
@@ -272,9 +303,17 @@ class _HighlightPainter extends CustomPainter {
         _oval(r),
         Paint()
           ..style = PaintingStyle.stroke
+          ..strokeWidth = 10
+          ..color = const Color(0xFF3DDC84)
+              .withValues(alpha: 0.18 + 0.15 * pulse),
+      );
+      canvas.drawRRect(
+        _oval(r),
+        Paint()
+          ..style = PaintingStyle.stroke
           ..strokeWidth = 4
-          ..color = const Color(0xFF3DDC84).withValues(alpha: 0.6 + 0.4 * pulse)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.solid, 5),
+          ..color = const Color(0xFF3DDC84)
+              .withValues(alpha: 0.7 + 0.3 * pulse),
       );
     }
     for (final p in flash) {
@@ -289,5 +328,12 @@ class _HighlightPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_HighlightPainter o) => true;
+  bool shouldRepaint(_HighlightPainter o) =>
+      o.pulse != pulse ||
+      o.hint != hint ||
+      o.last != last ||
+      !setEquals(o.playable, playable) ||
+      !setEquals(o.flash, flash) ||
+      o.theme != theme ||
+      o.g.size != g.size;
 }
