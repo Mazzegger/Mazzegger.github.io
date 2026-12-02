@@ -111,7 +111,7 @@ const S1Reveal: React.FC<{L: Lay}> = ({L}) => {
   const t = useT(); if (t < B(2) - 0.05 || t > B(4) + 0.5) return null; const a = B(2); const [sx, sy] = shake(t, a + 0.15);
   const ax = L.land ? 600 : L.W / 2, feet = L.land ? L.H + 60 : L.H + 80, h = L.land ? 1080 : 1260;
   const tx = L.land ? 980 : 60, tw = L.land ? 880 : 960;
-  return <AbsoluteFill style={{background: OR, overflow: 'hidden', transform: `translate(${sx}px,${sy}px)`}}>
+  return <AbsoluteFill style={{background: OR, overflow: 'hidden', transform: `translate(${sx}px,${sy}px) scale(1.05)`}}>
     <Rays t={t} c="#ffd9a8" op={0.35} cx={ax} cy={L.land ? 420 : 1100} />
     <Halftone c="#fff" op={0.15} />
     <Sticker t={t} x={ax} feet={feet} h={h} outfits={[[0, 'blanc']]} t0={a + 0.08} seed={1} />
@@ -130,7 +130,7 @@ const MISSION: [string, string, string, string, string, Outfit][] = [
   ['IL CERTIFIE', 'Le badge « Vérifiée »', 'shield', GREEN, '#fff', 'blanc'],
 ];
 const S2Mission: React.FC<{L: Lay}> = ({L}) => {
-  const t = useT(); if (t < B(4) - 0.45 || t > B(8) + 0.45) return null;
+  const t = useT(); if (t < B(4) - 0.45 || t > B(8) + 0.02) return null;
   let i = clamp(Math.floor((t - B(4)) / BAR), 0, 3); const [verb, sub, ic, bg, fg, outfit] = MISSION[i]; const a = B(4 + i);
   const side = i % 2 === 0 ? 1 : -1;
   const ax = L.land ? (side > 0 ? 1450 : 470) : L.W / 2 + side * 150, feet = L.land ? L.H + 40 : L.H + 160, h = L.land ? 1000 : 1320;
@@ -143,7 +143,7 @@ const S2Mission: React.FC<{L: Lay}> = ({L}) => {
     <Sticker t={t} x={ax} feet={feet} h={h} outfits={MISSION.map((m, j) => [B(4 + j), m[5]]) as any} mirror={side < 0} seed={2} enter="none" tilt={side * 2} />
     <div style={{position: 'absolute', left: L.land ? (side > 0 ? 160 : 1230) : (side > 0 ? 90 : 740), top: L.land ? 600 : 560, width: L.land ? 190 : 230, height: L.land ? 190 : 230, borderRadius: 50, background: fg, display: 'flex', alignItems: 'center', justifyContent: 'center',
       transform: `scale(${pop(t, a + 0.25, 0.4, 2.4)}) rotate(${(1 - eOut(prog(t, a + 0.25, a + 0.6))) * 40}deg)`, boxShadow: '0 16px 40px rgba(0,0,0,0.25)'}}><Icon name={ic} s={L.land ? 120 : 140} c={bg} w={2} /></div>
-    <Slam key={i} t={t} t0={a + 0.05} text={verb} size={L.land ? 150 : 132} color={fg} stroke={bg === CREAM ? OR : (bg === INK ? OR : INK)} x={tx} y={L.land ? 180 : 210} w={tw} align={L.land ? 'left' : 'center'} stagger={0.022} />
+    <Slam key={i} t={t} t0={a + 0.05} text={verb} size={L.land ? (verb.length > 11 ? 118 : 150) : 132} color={fg} stroke={bg === CREAM ? OR : (bg === INK ? OR : INK)} x={tx} y={L.land ? 180 : 210} w={tw} align={L.land ? 'left' : 'center'} stagger={0.022} />
     <Pill t={t} t0={a + 0.45} x={tx + (L.land ? 0 : 0)} y={L.land ? 400 : 400} w={L.land ? 640 : tw} bg={fg} color={bg} size={L.land ? 34 : 38}>{sub}</Pill>
     {counter ? <div style={{position: 'absolute', left: 0, right: 0, top: L.land ? 860 : 1500, textAlign: 'center', fontFamily: HEAD, fontWeight: 900, fontSize: L.land ? 80 : 90, color: '#fff', letterSpacing: 4, textShadow: '0 6px 20px rgba(0,0,0,0.3)',
       opacity: Math.floor(t * 12) % 2 ? 1 : 0.55}}>13 POINTS DE CONTRÔLE</div> : null}
@@ -157,7 +157,7 @@ const S3Check: React.FC<{L: Lay}> = ({L}) => {
   const cols = L.land ? 4 : 3, tw = L.land ? 250 : 312, th = L.land ? 168 : 156, gx = L.land ? 800 : 30, gy = L.land ? 120 : 190, gap = L.land ? 14 : 12;
   const n = ITEMS.filter((_, k) => t >= bt(32 + k)).length; const done = t > bt(32 + 12) + 0.35;
   const stamp = pop(t, bt(32 + 12) + 0.5, 0.35, 2.4);
-  return <AbsoluteFill style={{background: INK, overflow: 'hidden', transform: `translate(${sx}px,${sy}px) scale(${1 + kick(t, B(8), B(12), 0.03)})`}}>
+  return <AbsoluteFill style={{background: INK, overflow: 'hidden', transform: `translate(${sx}px,${sy}px) scale(${1.05 + kick(t, B(8), B(12), 0.03)})`}}>
     <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(255,255,255,0.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.05) 2px, transparent 2px)', backgroundSize: '90px 90px'}} />
     <Rays t={t} c={OR} op={0.08} cx={L.land ? 400 : L.W / 2} cy={L.land ? 600 : 1500} />
     <Sticker t={t} x={L.land ? 400 : 720} feet={L.land ? L.H + 40 : L.H + 80} h={L.land ? 960 : 880} outfits={[[0, 'orange']]} seed={3} enter="none" />
@@ -177,7 +177,7 @@ const S3Check: React.FC<{L: Lay}> = ({L}) => {
 const S4Badge: React.FC<{L: Lay}> = ({L}) => {
   const t = useT(); if (t < B(12) - 0.05 || t > B(14) + 0.45) return null; const a = B(12); const [sx, sy] = shake(t, a + 0.1, 20);
   const ms = L.land ? 640 : 760, mx = L.land ? 1180 : L.W / 2, my = L.land ? 470 : 640;
-  return <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 40%, #fff7e0 0%, #ffe0a8 55%, #f5b04a 100%)', overflow: 'hidden', transform: `translate(${sx}px,${sy}px)`}}>
+  return <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 40%, #fff7e0 0%, #ffe0a8 55%, #f5b04a 100%)', overflow: 'hidden', transform: `translate(${sx}px,${sy}px) scale(1.05)`}}>
     <Rays t={t} c="#fff" op={0.45} cx={mx} cy={my} />
     <div style={{position: 'absolute', left: mx - ms / 2, top: my - ms / 2, width: ms, height: ms}}><Medal t={t} t0={a + 0.05} size={ms} /></div>
     <Confetti t={t} t0={a + 0.15} cx={mx} cy={my} n={60} spread={900} colors={['#f2c94c', '#fff', GREEN, OR]} />
