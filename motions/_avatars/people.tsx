@@ -1,6 +1,7 @@
 // Personnages en illustration vectorielle (buste) : expressions interpolées, clignements, gestes.
 import React from 'react';
 import {clamp, lerp, prog, eInOut} from './kit';
+import LOGO from './logo_mark_shapes.json';
 
 export type Mood = 'neutral' | 'smile' | 'happy' | 'worried' | 'sad' | 'frustrated' | 'angry' | 'surprised' | 'suspicious';
 type MP = {bt: number; by: number; mc: number; mo: number; mw: number; wavy: number; asym: number; blush: number};
@@ -49,6 +50,7 @@ export const poseAt = (keys: [number, Pose][], t: number, d = 0.35) => {
   return {c, h, p: cur};
 };
 
+export type Outfit = 'orange' | 'white' | 'black'; export type Top = 'polo' | 'tee';
 export type Who = 'traveler' | 'owner' | 'manager' | 'partner' | 'qa';
 const LOOK: Record<Who, {skin: string; skinD: string; shirt: string; shirtD: string; hair: string}> = {
   traveler: {skin: '#8a5636', skinD: '#6e4128', shirt: '#2f6fde', shirtD: '#2557b3', hair: '#1a110b'},
@@ -58,8 +60,9 @@ const LOOK: Record<Who, {skin: string; skinD: string; shirt: string; shirtD: str
   qa: {skin: '#5f3a25', skinD: '#472a1a', shirt: '#1d1f24', shirtD: '#0e0f12', hair: '#0c0806'},
 };
 
-export const Person: React.FC<{who: Who; m: MP; blink?: number; look?: [number, number]; pose?: {c: [number, number]; h: [number, number]; p: Pose}; sweat?: number; size?: number; flip?: boolean; style?: React.CSSProperties; dim?: number}> =
-  ({who, m, blink = 1, look = [0, 0], pose, sweat = 0, size = 400, flip = false, style, dim = 0}) => {
+export const Person: React.FC<{who: Who; m: MP; blink?: number; look?: [number, number]; pose?: {c: [number, number]; h: [number, number]; p: Pose}; sweat?: number; size?: number; flip?: boolean; style?: React.CSSProperties; dim?: number; outfit?: Outfit; top?: Top}> =
+  ({who, m, blink = 1, look = [0, 0], pose, sweat = 0, size = 400, flip = false, style, dim = 0, outfit = 'orange', top = 'polo'}) => {
+    if (who === 'qa') return <QaAvatar m={m} blink={blink} look={look} pose={pose} size={size} flip={flip} style={style} outfit={outfit} top={top} />;
     const L = LOOK[who]; const id = who + (flip ? 'f' : '');
     const by = 150 + m.by, iy = by + m.bt * 9, oy = by - m.bt * 9;
     const eyeRy = 18 * blink, lx = look[0] * 6, ly = look[1] * 5;
@@ -143,8 +146,117 @@ export const Person: React.FC<{who: Who; m: MP; blink?: number; look?: [number, 
 
 // médaillon de l'avatar du Responsable Qualité (tête seule, dans un cercle)
 export const AvatarHead: React.FC<{d: number; ring?: string; mood?: Mood}> = ({d, ring = '#f28c1b', mood = 'smile'}) => {
-  const k = d / 200;
+  const k = d / 300;
   return <div style={{position: 'relative', width: d, height: d, borderRadius: '50%', overflow: 'hidden', background: 'linear-gradient(160deg,#fff3e3,#ffd9ae)', boxShadow: `0 0 0 ${Math.max(2, d * 0.05)}px ${ring}`, flex: '0 0 auto'}}>
-    <div style={{position: 'absolute', left: -100 * k, top: -78 * k}}><Person who="qa" m={moodAt([[0, mood]], 1)} size={400 * k} /></div>
+    <div style={{position: 'absolute', left: -50 * k, top: -30 * k}}><Person who="qa" m={moodAt([[0, mood]], 1)} size={400 * k} /></div>
   </div>;
+};
+
+// ================================================================== avatar du Responsable Qualité, style « Bitmoji » (volumes lisses, grosse tête)
+const QaAvatar: React.FC<{m: MP; blink: number; look: [number, number]; pose?: {c: [number, number]; h: [number, number]; p: Pose}; size: number; flip: boolean; style?: React.CSSProperties; outfit: Outfit; top: Top}> = ({m, blink, look, pose, size, flip, style, outfit, top}) => {
+  const id = 'qab' + (flip ? 'f' : '') + outfit + top;
+  const SK = '#a3673f', SKL = '#c4865a', SKD = '#6e3f24', HAIR = '#15100d', BEARD = '#1b130e';
+  const O = OUTFITS[outfit];
+  const lx = look[0] * 7, ly = look[1] * 5;
+  const by = m.by * 1.1, bt = m.bt;
+  const eyeK = Math.max(0.06, blink);
+  const brow = (x: number, side: number) => { // sourcil épais, arqué, effilé vers l'extérieur
+    const lift = by - (side > 0 ? m.asym * 12 : 0); const tin = bt * 8, tout = -bt * 8;
+    const xi = x - side * 30, xm = x + side * 2, xo = x + side * 34;
+    return <path d={`M${xi},${156 + lift + tin} C${xi + side * 4},${140 + lift + tin} ${xm},${130 + lift} ${xo},${144 + lift + tout} C${xm},${140 + lift} ${xi + side * 8},${148 + lift + tin} ${xi},${160 + lift + tin} Z`} fill={HAIR} stroke={HAIR} strokeWidth="5" strokeLinejoin="round" />;
+  };
+  const eye = (x: number) => <g key={x}>
+    <g transform={`translate(${x} 188) scale(1 ${eyeK}) translate(${-x} -188)`}>
+      <path d={`M${x - 30},189 Q${x},162 ${x + 30},187 Q${x},210 ${x - 30},189 Z`} fill="#fff" />
+      <clipPath id={`${id}e${x}`}><path d={`M${x - 30},189 Q${x},162 ${x + 30},187 Q${x},210 ${x - 30},189 Z`} /></clipPath>
+      <g clipPath={`url(#${id}e${x})`}>
+        <circle cx={x + lx} cy={188 + ly} r="15" fill={`url(#${id}ir)`} /><circle cx={x + lx} cy={188 + ly} r="7" fill="#120804" />
+        <circle cx={x + lx + 5} cy={182 + ly} r="4.5" fill="#fff" opacity="0.95" /><circle cx={x + lx - 5} cy={194 + ly} r="2" fill="#fff" opacity="0.6" />
+        <path d={`M${x - 32},170 L${x + 32},170 L${x + 32},184 Q${x},168 ${x - 32},186 Z`} fill="rgba(60,30,15,0.25)" />
+      </g>
+    </g>
+    <path d={`M${x - 32},190 Q${x},${188 - 28 * eyeK} ${x + 32},187`} fill="none" stroke="#1a0d07" strokeWidth="5" strokeLinecap="round" />
+    <path d={`M${x - 22},${200 + 4 * (1 - eyeK)} Q${x},${206} ${x + 22},${199}`} fill="none" stroke={SKD} strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
+  </g>;
+  // bouche
+  const my = 290, mw = 20 + m.mw * 0.4; let mouth: React.ReactNode;
+  if (m.mo > 0.06 && m.mc > 0.3) {
+    const bot = my + 10 + m.mo * 30;
+    mouth = <g><path d={`M${200 - mw - 6},${my} Q200,${my + 6} ${200 + mw + 6},${my} Q200,${bot + 6} ${200 - mw - 6},${my} Z`} fill="#3a120a" />
+      <clipPath id={`${id}m`}><path d={`M${200 - mw - 6},${my} Q200,${my + 6} ${200 + mw + 6},${my} Q200,${bot + 6} ${200 - mw - 6},${my} Z`} /></clipPath>
+      <rect x={200 - mw - 6} y={my} width={(mw + 6) * 2} height="11" fill="#fdfbf7" clipPath={`url(#${id}m)`} /><ellipse cx="200" cy={bot} rx={mw * 0.5} ry="7" fill="#c0504a" clipPath={`url(#${id}m)`} /></g>;
+  } else if (m.mo > 0.06) {
+    mouth = <ellipse cx="200" cy={my + 6} rx={mw * 0.55} ry={5 + m.mo * 12} fill="#3a120a" />;
+  } else {
+    mouth = <g><path d={`M${200 - mw},${my + 4} Q200,${my + 15 + m.mc * 8} ${200 + mw},${my + 4} Q200,${my + 9 + m.mc * 6} ${200 - mw},${my + 4} Z`} fill="#6b3524" />
+      <path d={`M${200 - mw - 3},${my + 1 - m.mc * 2} Q200,${my + 6 + m.mc * 12} ${200 + mw + 3},${my + 1 - m.mc * 2}`} fill="none" stroke="#2e140b" strokeWidth="4.5" strokeLinecap="round" /></g>;
+  }
+  const arm = pose && pose.p !== 'none' ? <g>
+    <path d={`M300,392 Q${pose.c[0]},${pose.c[1]} ${pose.h[0]},${pose.h[1]}`} fill="none" stroke={O.sleeve} strokeWidth="56" strokeLinecap="round" />
+    {pose.p === 'hold' || pose.p === 'present' ? <g transform={`translate(${pose.h[0] - 42},${pose.h[1] - 96})`}><rect width="64" height="122" rx="12" fill="#1c1e24" /><rect x="5" y="6" width="54" height="108" rx="8" fill="#fff" /><rect x="12" y="16" width="40" height="8" rx="3" fill="#f28c1b" /></g> : null}
+    {pose.p === 'thumb' ? <g><rect x={pose.h[0] - 32} y={pose.h[1] - 22} width="64" height="52" rx="18" fill={`url(#${id}hd)`} />
+      <rect x={pose.h[0] - 32} y={pose.h[1] - 70} width="24" height="58" rx="12" fill={`url(#${id}hd)`} transform={`rotate(-14 ${pose.h[0] - 20} ${pose.h[1] - 16})`} />
+      {[-6, 7, 20].map((d) => <path key={d} d={`M${pose.h[0] - 4},${pose.h[1] + d} L${pose.h[0] + 26},${pose.h[1] + d}`} stroke={SKD} strokeWidth="3.5" strokeLinecap="round" />)}</g>
+      : <ellipse cx={pose.h[0]} cy={pose.h[1]} rx="30" ry="28" fill={`url(#${id}hd)`} />}
+  </g> : null;
+  return <svg width={size} height={size * 1.15} viewBox="0 0 400 460" style={{overflow: 'visible', transform: flip ? 'scaleX(-1)' : undefined, ...style}}>
+    <defs>
+      <radialGradient id={`${id}sk`} cx="0.42" cy="0.36" r="0.72"><stop offset="0" stopColor={SKL} /><stop offset="0.55" stopColor={SK} /><stop offset="1" stopColor={SKD} /></radialGradient>
+      <radialGradient id={`${id}hd`} cx="0.4" cy="0.35" r="0.8"><stop offset="0" stopColor={SKL} /><stop offset="1" stopColor={SK} /></radialGradient>
+      <radialGradient id={`${id}ir`} cx="0.45" cy="0.4" r="0.6"><stop offset="0" stopColor="#9a5a2a" /><stop offset="0.7" stopColor="#5a2e14" /><stop offset="1" stopColor="#2c1408" /></radialGradient>
+      <linearGradient id={`${id}sh`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={O.top} /><stop offset="1" stopColor={O.bottom} /></linearGradient>
+      <linearGradient id={`${id}sl`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#30323a" /><stop offset="1" stopColor="#16171b" /></linearGradient>
+      <linearGradient id={`${id}fd`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1a1411" /><stop offset="1" stopColor="#3a2a22" stopOpacity="0.5" /></linearGradient>
+      <pattern id={`${id}cu`} width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill={HAIR} /><circle cx="3" cy="3" r="1.7" fill="#2b221d" /><circle cx="7.5" cy="7" r="1.4" fill="#2b221d" /></pattern>
+      <filter id={`${id}soft`}><feGaussianBlur stdDeviation="6" /></filter>
+    </defs>
+    {/* buste : polo ou t-shirt (orange, blanc ou noir) avec le logo ResyFlex sur la poitrine */}
+    <rect x="158" y="270" width="84" height="92" rx="30" fill={SKD} />
+    <path d="M36,470 C40,384 98,344 200,342 C302,344 360,384 364,470 Z" fill={`url(#${id}sh)`} />
+    {top === 'polo' ? <>
+      <path d="M170,340 L200,378 L230,340 Z" fill={SKD} />
+      <path d="M146,332 L200,378 L182,408 L132,354 Z" fill={O.collar} stroke={O.edge} strokeWidth="2" strokeLinejoin="round" /><path d="M254,332 L200,378 L218,408 L268,354 Z" fill={O.collar} stroke={O.edge} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M200,378 L200,420" stroke={O.edge} strokeWidth="3" /><circle cx="200" cy="392" r="4" fill={O.edge} /><circle cx="200" cy="410" r="4" fill={O.edge} />
+    </> : <path d="M160,342 Q200,372 240,342" fill="none" stroke={O.collar} strokeWidth="12" strokeLinecap="round" />}
+    <path d="M70,420 Q120,380 160,372" fill="none" stroke="#fff" strokeWidth="6" opacity="0.07" strokeLinecap="round" />
+    <g transform={`translate(${top === 'polo' ? 118 : 200} ${top === 'polo' ? 408 : 404}) scale(${flip ? -1 : 1} 1)`}>
+      {(LOGO as any).pieces.map((pc: [number, number][], i: number) => <path key={i} d={pc.map(([px, py], j) => `${j ? 'L' : 'M'}${(px * (top === 'polo' ? 11 : 13)).toFixed(1)},${(-py * (top === 'polo' ? 11 : 13)).toFixed(1)}`).join(' ') + 'Z'} fill={O.mark} />)}
+      <text x="0" y={top === 'polo' ? 40 : 44} textAnchor="middle" fontFamily="Poppins" fontWeight="800" fontSize={top === 'polo' ? 21 : 24}><tspan fill={O.resy}>Resy</tspan><tspan fill={O.flex}>Flex</tspan></text>
+    </g>
+    {/* oreilles */}
+    {[[80, 1], [320, -1]].map(([x, s]) => <g key={x}><ellipse cx={x} cy="206" rx="22" ry="32" fill={`url(#${id}hd)`} /><path d={`M${x + s * 6},188 Q${x - s * 8},206 ${x + s * 4},226`} fill="none" stroke={SKD} strokeWidth="5" strokeLinecap="round" opacity="0.7" /></g>)}
+    {/* tête */}
+    <path d="M200,46 C270,46 320,88 323,160 C326,218 318,264 296,296 C274,326 240,342 200,342 C160,342 126,326 104,296 C82,264 74,218 77,160 C80,88 130,46 200,46 Z" fill={`url(#${id}sk)`} />
+    <ellipse cx="200" cy="120" rx="70" ry="30" fill="#fff" opacity="0.08" />
+    <ellipse cx="130" cy="236" rx="26" ry="16" fill="#fff" opacity="0.07" /><ellipse cx="270" cy="236" rx="26" ry="16" fill="#fff" opacity="0.07" />
+    <ellipse cx="135" cy="246" rx="24" ry="14" fill="#e07a5f" opacity={m.blush * 0.12} /><ellipse cx="265" cy="246" rx="24" ry="14" fill="#e07a5f" opacity={m.blush * 0.12} />
+    {/* cheveux : dessus court bouclé, contour net, côtés dégradés */}
+    <path d="M82,160 C80,122 86,96 98,82 L100,150 Z M318,160 C320,122 314,96 302,82 L300,150 Z" fill={`url(#${id}fd)`} opacity="0.9" />
+    <path d="M90,128 C90,64 136,30 200,30 C264,30 310,64 310,128 L298,120 C296,112 290,108 282,106 L118,106 C110,108 104,112 102,120 Z" fill={`url(#${id}cu)`} />
+    <path d="M118,106 L282,106" stroke="#0b0807" strokeWidth="3" />
+    <path d="M102,120 L96,152 L104,150 Z M298,120 L304,152 L296,150 Z" fill={HAIR} />
+    {/* barbe : liseré le long de la mâchoire */}
+    <path d="M84,196 C86,258 108,300 140,322 C162,336 182,342 200,342 C218,342 238,336 260,322 C292,300 314,258 316,196" fill="none" stroke={BEARD} strokeWidth="8" strokeLinecap="round" opacity="0.85" />
+    <path d="M84,196 C86,258 108,300 140,322 C162,336 182,342 200,342 C218,342 238,336 260,322 C292,300 314,258 316,196" fill="none" stroke={BEARD} strokeWidth="18" strokeLinecap="round" opacity="0.12" />
+    {/* nez */}
+    <path d="M190,206 Q186,234 172,250 Q186,264 200,260 Q214,264 228,250 Q214,234 210,206" fill={SKD} opacity="0.35" />
+    <path d="M196,210 Q194,236 190,248" fill="none" stroke="#fff" strokeWidth="4" opacity="0.12" strokeLinecap="round" />
+    <ellipse cx="187" cy="252" rx="6" ry="3.5" fill="#3a1d10" opacity="0.7" /><ellipse cx="213" cy="252" rx="6" ry="3.5" fill="#3a1d10" opacity="0.7" />
+    {/* yeux, sourcils */}
+    {eye(152)}{eye(248)}
+    {brow(152, -1)}{brow(248, 1)}
+    {/* moustache fine + bouc */}
+    {mouth}
+    <path d="M166,281 Q200,266 234,281 Q236,287 230,287 Q200,276 170,287 Q164,287 166,281 Z" fill={BEARD} />
+    <path d="M166,281 Q160,290 162,298 L168,296 Q166,290 170,286 Z M234,281 Q240,290 238,298 L232,296 Q234,290 230,286 Z" fill={BEARD} />
+    <path d={`M188,${306 + m.mo * 26} Q200,${312 + m.mo * 26} 212,${306 + m.mo * 26} L216,334 Q200,342 184,334 Z`} fill={BEARD} />
+    {arm}
+  </svg>;
+};
+
+// tenues du Responsable Qualité : la couleur du logo s'adapte au vêtement
+const OUTFITS: Record<Outfit, {top: string; bottom: string; sleeve: string; collar: string; edge: string; mark: string; resy: string; flex: string}> = {
+  orange: {top: '#f79a35', bottom: '#d8700a', sleeve: '#e98420', collar: '#f6a54e', edge: '#c96a08', mark: '#ffffff', resy: '#ffffff', flex: '#fff3e0'},
+  white: {top: '#ffffff', bottom: '#dcd6cd', sleeve: '#efebe5', collar: '#f7f4ef', edge: '#cfc8bd', mark: '#f28c1b', resy: '#1b1e27', flex: '#f28c1b'},
+  black: {top: '#30323a', bottom: '#0d0e11', sleeve: '#23252b', collar: '#2c2e35', edge: '#454851', mark: '#f28c1b', resy: '#ffffff', flex: '#f28c1b'},
 };

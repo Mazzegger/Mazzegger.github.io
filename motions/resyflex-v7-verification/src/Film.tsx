@@ -25,10 +25,10 @@ const Dev: React.FC<{L: Lay; kind: 'phone' | 'tablet'; children: React.ReactNode
   return <div style={{position: 'absolute', left: x, top: y, width: w, height: h, transform: `scale(${s * (0.92 + 0.08 * k)}) translateY(${(1 - k) * 60}px)`, transformOrigin: '50% 50%', opacity: k}}>
     {kind === 'phone' ? <Phone x={0} y={0}>{children}</Phone> : <Tablet>{children}</Tablet>}</div>;
 };
-const Who1: React.FC<{L: Lay; who: Who; m: any; pose?: any; look?: [number, number]; seed?: number; dx?: number; scale?: number; flip?: boolean; op?: number; t: number}> = ({L, who, m, pose, look = [0, 0.5], seed = 0, dx = 0, scale = 1, flip, op = 1, t}) => {
+const Who1: React.FC<{L: Lay; who: Who; m: any; pose?: any; look?: [number, number]; seed?: number; dx?: number; scale?: number; flip?: boolean; op?: number; t: number; outfit?: any; top?: any}> = ({L, who, m, pose, look = [0, 0.5], seed = 0, dx = 0, scale = 1, flip, op = 1, t, outfit, top}) => {
   const size = L.person * scale, h = size * 1.15;
   return <div style={{position: 'absolute', left: L.A.x + (L.A.w - size) / 2 + dx, top: L.A.y + L.A.h - h + (L.land ? -40 : -12), opacity: op}}>
-    <Person who={who} m={m} pose={pose} look={look} blink={blinkAt(t, seed)} size={size} flip={flip} /></div>;
+    <Person who={who} m={m} pose={pose} look={look} blink={blinkAt(t, seed)} size={size} flip={flip} outfit={outfit} top={top} /></div>;
 };
 const Bubble: React.FC<{t: number; a: number; b: number; x: number; y: number; text: string; tail?: 'l' | 'r' | 'b'; bg?: string; color?: string; size?: number; w?: number}> = ({t, a, b, x, y, text, tail = 'b', bg = '#fff', color = C.ink, size = 28, w}) => {
   const k = win(t, a, b, 0.3, 0.3); if (k <= 0) return null;
@@ -110,7 +110,7 @@ const S2Visit: React.FC<{L: Lay}> = ({L}) => {
   return <div style={{position: 'absolute', inset: 0, opacity: k}}>
     <DoorScene L={L} op={1} />
     <Who1 L={L} who="partner" m={moodAt(pm, t)} pose={poseAt(pp, t)} look={[0.8, 0]} t={t} seed={3} dx={L.land ? -170 : -185} scale={0.72} />
-    <Who1 L={L} who="qa" m={moodAt(qm, t)} pose={poseAt(qp, t)} look={[-0.8, 0]} t={t} seed={6} dx={qx} scale={0.72} flip />
+    <Who1 L={L} who="qa" m={moodAt(qm, t)} pose={poseAt(qp, t)} look={[-0.8, 0]} t={t} seed={6} dx={qx} scale={0.72} flip outfit="orange" top="polo" />
     <Bubble t={t} a={T.greet} b={T.app + 0.9} x={L.A.x + L.A.w / 2 + (L.land ? 20 : 10)} y={L.A.y + (L.land ? 60 : 10)} w={L.land ? 400 : 380} text="Bonjour ! Responsable Qualité ResyFlex." tail="r" size={L.land ? 28 : 27} bg={C.or} color="#fff" />
     <Bubble t={t} a={T.welcome} b={T.app + 1.2} x={L.A.x + (L.land ? 60 : 50)} y={L.A.y + (L.land ? 190 : 140)} text="Bienvenue !" tail="l" size={28} />
     <Dev L={L} kind="tablet" k={eOut(prog(t, T.app - 0.3, T.app + 0.3))}><ChecklistApp t={t} /></Dev>
