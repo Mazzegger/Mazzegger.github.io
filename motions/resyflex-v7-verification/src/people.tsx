@@ -55,7 +55,7 @@ const LOOK: Record<Who, {skin: string; skinD: string; shirt: string; shirtD: str
   owner: {skin: '#6b4029', skinD: '#55311f', shirt: '#7b8794', shirtD: '#5f6a76', hair: '#2b2b2b'},
   manager: {skin: '#9a6040', skinD: '#7c4a2f', shirt: '#f28c1b', shirtD: '#d26f06', hair: '#1a110b'},
   partner: {skin: '#6b4029', skinD: '#55311f', shirt: '#2c3e66', shirtD: '#1f2d4d', hair: '#2b2b2b'},
-  qa: {skin: '#7a4a2e', skinD: '#5f3720', shirt: '#f28c1b', shirtD: '#d26f06', hair: '#1a110b'},
+  qa: {skin: '#5f3a25', skinD: '#472a1a', shirt: '#1d1f24', shirtD: '#0e0f12', hair: '#0c0806'},
 };
 
 export const Person: React.FC<{who: Who; m: MP; blink?: number; look?: [number, number]; pose?: {c: [number, number]; h: [number, number]; p: Pose}; sweat?: number; size?: number; flip?: boolean; style?: React.CSSProperties; dim?: number}> =
@@ -84,8 +84,12 @@ export const Person: React.FC<{who: Who; m: MP; blink?: number; look?: [number, 
       {pose.p === 'present' || pose.p === 'hold' ? <g transform={`translate(${pose.h[0] - 40},${pose.h[1] - 92})`}><rect width="62" height="118" rx="10" fill="#20232c" /><rect x="5" y="6" width="52" height="104" rx="7" fill="#fff" />
         {pose.p === 'present' ? <g>{[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={12 + (i % 3) * 13} y={40 + Math.floor(i / 3) * 13} width="10" height="10" fill="#1b1e27" />)}<rect x="12" y="66" width="36" height="10" fill="#1b1e27" /></g> : null}</g> : null}
       {pose.p === 'give' ? <g transform={`translate(${pose.h[0] + 4},${pose.h[1] + 6}) rotate(20)`}><circle r="16" fill="none" stroke="#f6c344" strokeWidth="6" /><rect x="10" y="-4" width="42" height="9" rx="3" fill="#f6c344" /><rect x="40" y="4" width="7" height="10" fill="#f6c344" /><rect x="30" y="4" width="6" height="8" fill="#f6c344" /></g> : null}
-      <circle cx={pose.h[0]} cy={pose.h[1]} r="26" fill={L.skin} />
-      {pose.p === 'thumb' ? <rect x={pose.h[0] - 9} y={pose.h[1] - 54} width="18" height="38" rx="9" fill={L.skin} /> : null}
+      {pose.p === 'thumb' ? <g>
+        {/* pouce levé : poing de profil, doigts repliés, pouce vers le haut sur le côté */}
+        <rect x={pose.h[0] - 30} y={pose.h[1] - 20} width="60" height="48" rx="16" fill={L.skin} />
+        <rect x={pose.h[0] - 30} y={pose.h[1] - 66} width="22" height="56" rx="11" fill={L.skin} transform={`rotate(-14 ${pose.h[0] - 19} ${pose.h[1] - 14})`} />
+        {[-6, 6, 18].map((dy) => <path key={dy} d={`M${pose.h[0] - 4},${pose.h[1] + dy} L${pose.h[0] + 26},${pose.h[1] + dy}`} stroke={L.skinD} strokeWidth="3.5" strokeLinecap="round" />)}
+      </g> : <circle cx={pose.h[0]} cy={pose.h[1]} r="26" fill={L.skin} />}
     </g> : null;
     return <svg width={size} height={size * 1.15} viewBox="0 0 400 460" style={{overflow: 'visible', transform: flip ? 'scaleX(-1)' : undefined, filter: dim ? `brightness(${1 - dim})` : undefined, ...style}}>
       <defs>
@@ -98,31 +102,49 @@ export const Person: React.FC<{who: Who; m: MP; blink?: number; look?: [number, 
       <path d="M50,470 C52,368 108,322 200,320 C292,322 348,368 350,470 Z" fill={who === 'manager' ? `url(#pt${id})` : `url(#sh${id})`} />
       {who === 'traveler' ? <path d="M160,322 L200,372 L240,322 Z" fill="#f4f1ec" /> : null}
       {who === 'partner' ? <><path d="M160,322 L200,368 L240,322 Z" fill="#f4f1ec" /><path d="M193,346 L207,346 L212,420 L200,434 L188,420 Z" fill="#f28c1b" /></> : null}
-      {who === 'qa' ? <><path d="M168,320 L200,350 L176,368 Z M232,320 L200,350 L224,368 Z" fill="#fff" /><rect x="228" y="382" width="62" height="40" rx="7" fill="#fff" /><rect x="236" y="390" width="16" height="16" rx="3" fill="#f28c1b" /><rect x="256" y="392" width="26" height="5" rx="2" fill="#9ca3af" /><rect x="256" y="402" width="20" height="5" rx="2" fill="#cbd5e1" /></> : null}
+      {who === 'qa' ? <><path d="M166,322 L200,372 L234,322 Z" fill={L.skinD} />
+        <path d="M150,318 L200,368 L184,400 L140,342 Z" fill="#2a2c33" stroke="#3a3d45" strokeWidth="2" strokeLinejoin="round" /><path d="M250,318 L200,368 L216,400 L260,342 Z" fill="#2a2c33" stroke="#3a3d45" strokeWidth="2" strokeLinejoin="round" />
+        <circle cx="200" cy="404" r="4.5" fill="#3d4048" /><circle cx="200" cy="440" r="4.5" fill="#3d4048" />
+        <rect x="236" y="386" width="64" height="42" rx="7" fill="#fff" /><rect x="243" y="393" width="17" height="17" rx="3" fill="#f28c1b" /><rect x="264" y="395" width="28" height="5" rx="2" fill="#9ca3af" /><rect x="264" y="405" width="20" height="5" rx="2" fill="#cbd5e1" /><rect x="243" y="416" width="49" height="5" rx="2" fill="#f28c1b" /></> : null}
       {who === 'owner' ? <path d="M168,322 L200,362 L232,322 Z" fill="#5f6a76" /> : null}
       {who === 'manager' ? <path d="M150,326 Q200,356 250,326" fill="none" stroke="#ffc94a" strokeWidth="8" /> : null}
       {/* oreilles, tête */}
       <ellipse cx="116" cy="192" rx="15" ry="23" fill={L.skinD} /><ellipse cx="284" cy="192" rx="15" ry="23" fill={L.skinD} />
       {who === 'manager' ? <><circle cx="116" cy="220" r="7" fill="#f6c344" /><circle cx="284" cy="220" r="7" fill="#f6c344" /></> : null}
-      <ellipse cx="200" cy="182" rx="86" ry="98" fill={`url(#sk${id})`} />
+      <ellipse cx="200" cy={who === 'qa' ? 184 : 182} rx={who === 'qa' ? 82 : 86} ry={who === 'qa' ? 104 : 98} fill={`url(#sk${id})`} />
       {/* cheveux / coiffe / barbe */}
-      {who === 'traveler' || who === 'qa' ? <path d="M114,172 C108,98 150,70 200,70 C254,70 294,98 286,172 C280,140 262,116 200,114 C142,116 122,140 114,172 Z" fill={L.hair} /> : null}
+      {who === 'qa' ? <><path d="M125,152 C120,96 156,74 200,74 C246,74 280,96 275,152 C268,128 250,114 200,112 C152,114 132,128 125,152 Z" fill={L.hair} /><path d="M124,140 C140,118 168,110 200,110 C232,110 260,118 276,140" fill="none" stroke="#2a1d15" strokeWidth="3" opacity="0.6" /></> : null}
+      {who === 'traveler' ? <path d="M114,172 C108,98 150,70 200,70 C254,70 294,98 286,172 C280,140 262,116 200,114 C142,116 122,140 114,172 Z" fill={L.hair} /> : null}
       {who === 'owner' || who === 'partner' ? <><path d="M116,160 C112,104 150,82 200,82 C252,82 290,104 284,160 C274,134 258,120 200,118 C142,120 126,134 116,160 Z" fill="#3a3a3a" />
         <path d="M126,206 C130,272 168,290 200,290 C232,290 270,272 274,206 C262,246 238,258 200,258 C162,258 138,246 126,206 Z" fill="#2b2b2b" /><path d="M170,240 Q200,228 230,240 Q200,246 170,240 Z" fill="#2b2b2b" /></> : null}
       {who === 'manager' ? <><path d="M104,178 C88,82 148,36 204,40 C272,44 314,88 296,178 C282,128 250,104 200,104 C150,104 118,128 104,178 Z" fill={`url(#pt${id})`} /><ellipse cx="236" cy="44" rx="40" ry="26" fill={`url(#pt${id})`} /></> : null}
+      {who === 'qa' ? <g fill="#120c08">
+        <path d="M121,178 C120,240 152,296 200,300 C248,296 280,240 279,178 C276,212 266,232 250,242 C236,250 222,266 200,266 C178,266 164,250 150,242 C134,232 124,212 121,178 Z" />
+        <path d="M164,247 Q182,236 200,240 Q218,236 236,247 Q220,254 200,251 Q180,254 164,247 Z" />
+        <path d="M121,180 L122,154 L129,156 Z M279,180 L278,154 L271,156 Z" /></g> : null}
       {/* joues */}
       <ellipse cx="150" cy="226" rx="20" ry="11" fill="#ff7a6b" opacity={m.blush * 0.35} /><ellipse cx="250" cy="226" rx="20" ry="11" fill="#ff7a6b" opacity={m.blush * 0.35} />
       {/* yeux */}
       {[168, 232].map((x) => <g key={x}><ellipse cx={x} cy={190} rx="16" ry={eyeRy} fill="#fff" />{blink > 0.3 ? <><circle cx={x + lx} cy={191 + ly} r="8.5" fill="#24140c" /><circle cx={x + lx + 3} cy={187 + ly} r="2.8" fill="#fff" /></> : null}</g>)}
-      {who === 'qa' ? <g fill="none" stroke="#2b2b2b" strokeWidth="5"><circle cx="168" cy="190" r="25" /><circle cx="232" cy="190" r="25" /><path d="M193,188 Q200,182 207,188" /></g> : null}
+      {who === 'qa' && blink > 0.3 ? <g>{[168, 232].map((x) => <path key={x} d={`M${x - 18},${190 - 2} Q${x},${172} ${x + 18},${190 - 2} L${x + 18},${178} L${x - 18},${178} Z`} fill={L.skin} />)}
+        {[168, 232].map((x) => <path key={'l' + x} d={`M${x - 17},${188} Q${x},${176} ${x + 17},${188}`} fill="none" stroke="#1a0f09" strokeWidth="3.5" strokeLinecap="round" />)}</g> : null}
       {/* sourcils */}
-      <path d={`M146,${oy} Q165,${(oy + iy) / 2 - 5} 184,${iy}`} fill="none" stroke="#1a110b" strokeWidth="9" strokeLinecap="round" />
-      <path d={`M216,${iy - m.asym * 12} Q235,${(oy + iy) / 2 - 5 - m.asym * 14} 254,${oy - m.asym * 16}`} fill="none" stroke="#1a110b" strokeWidth="9" strokeLinecap="round" />
+      <path d={`M146,${oy} Q165,${(oy + iy) / 2 - 5} 184,${iy}`} fill="none" stroke="#1a110b" strokeWidth={who === 'qa' ? 11 : 9} strokeLinecap="round" />
+      <path d={`M216,${iy - m.asym * 12} Q235,${(oy + iy) / 2 - 5 - m.asym * 14} 254,${oy - m.asym * 16}`} fill="none" stroke="#1a110b" strokeWidth={who === 'qa' ? 11 : 9} strokeLinecap="round" />
       {/* nez, bouche */}
       <path d="M200,204 Q188,230 198,234 Q206,236 212,230" fill="none" stroke={L.skinD} strokeWidth="6" strokeLinecap="round" />
+      {who === 'qa' && m.mo < 0.06 ? <ellipse cx={mx} cy={my + 8 + m.mc * 12} rx={Math.max(14, mw * 0.62)} ry={6} fill="#4e2a1f" /> : null}
       {mouth}
       {/* goutte de stress */}
       {sweat > 0 ? <path d="M292,118 q-12,22 0,30 q12,-8 0,-30 Z" fill="#7cc4ff" opacity={sweat} transform={`translate(0 ${(1 - sweat) * -10})`} /> : null}
       {sleeve}
     </svg>;
   };
+
+// médaillon de l'avatar du Responsable Qualité (tête seule, dans un cercle)
+export const AvatarHead: React.FC<{d: number; ring?: string; mood?: Mood}> = ({d, ring = '#f28c1b', mood = 'smile'}) => {
+  const k = d / 200;
+  return <div style={{position: 'relative', width: d, height: d, borderRadius: '50%', overflow: 'hidden', background: 'linear-gradient(160deg,#fff3e3,#ffd9ae)', boxShadow: `0 0 0 ${Math.max(2, d * 0.05)}px ${ring}`, flex: '0 0 auto'}}>
+    <div style={{position: 'absolute', left: -100 * k, top: -78 * k}}><Person who="qa" m={moodAt([[0, mood]], 1)} size={400 * k} /></div>
+  </div>;
+};

@@ -82,8 +82,12 @@ export const Person: React.FC<{who: Who; m: MP; blink?: number; look?: [number, 
       {pose.p === 'present' || pose.p === 'hold' ? <g transform={`translate(${pose.h[0] - 40},${pose.h[1] - 92})`}><rect width="62" height="118" rx="10" fill="#20232c" /><rect x="5" y="6" width="52" height="104" rx="7" fill="#fff" />
         {pose.p === 'present' ? <g>{[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={12 + (i % 3) * 13} y={40 + Math.floor(i / 3) * 13} width="10" height="10" fill="#1b1e27" />)}<rect x="12" y="66" width="36" height="10" fill="#1b1e27" /></g> : null}</g> : null}
       {pose.p === 'give' ? <g transform={`translate(${pose.h[0] + 4},${pose.h[1] + 6}) rotate(20)`}><circle r="16" fill="none" stroke="#f6c344" strokeWidth="6" /><rect x="10" y="-4" width="42" height="9" rx="3" fill="#f6c344" /><rect x="40" y="4" width="7" height="10" fill="#f6c344" /><rect x="30" y="4" width="6" height="8" fill="#f6c344" /></g> : null}
-      <circle cx={pose.h[0]} cy={pose.h[1]} r="26" fill={L.skin} />
-      {pose.p === 'thumb' ? <rect x={pose.h[0] - 9} y={pose.h[1] - 54} width="18" height="38" rx="9" fill={L.skin} /> : null}
+      {pose.p === 'thumb' ? <g>
+        {/* pouce levé : poing de profil, doigts repliés, pouce vers le haut sur le côté */}
+        <rect x={pose.h[0] - 30} y={pose.h[1] - 20} width="60" height="48" rx="16" fill={L.skin} />
+        <rect x={pose.h[0] - 30} y={pose.h[1] - 66} width="22" height="56" rx="11" fill={L.skin} transform={`rotate(-14 ${pose.h[0] - 19} ${pose.h[1] - 14})`} />
+        {[-6, 6, 18].map((dy) => <path key={dy} d={`M${pose.h[0] - 4},${pose.h[1] + dy} L${pose.h[0] + 26},${pose.h[1] + dy}`} stroke={L.skinD} strokeWidth="3.5" strokeLinecap="round" />)}
+      </g> : <circle cx={pose.h[0]} cy={pose.h[1]} r="26" fill={L.skin} />}
     </g> : null;
     return <svg width={size} height={size * 1.15} viewBox="0 0 400 460" style={{overflow: 'visible', transform: flip ? 'scaleX(-1)' : undefined, filter: dim ? `brightness(${1 - dim})` : undefined, ...style}}>
       <defs>

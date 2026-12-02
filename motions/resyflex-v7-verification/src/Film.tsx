@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Audio, Img, staticFile, delayRender, continueRender} from 'remotion';
 import {C, HEAD, SANS, SERIF, T, ITEMS, itemAt, Lay, PORTRAIT, LANDSCAPE, useT, clamp, prog, lerp, eOut, eIn, eInOut, eBack, pop, win, Abs, Check, B} from './kit';
-import {Person, moodAt, poseAt, blinkAt, Mood, Pose, Who} from './people';
+import {Person, moodAt, poseAt, blinkAt, Mood, Pose, Who, AvatarHead} from './people';
 import {Phone} from './phone';
 import {Icon, ListingCard, Medal, Tablet, ChecklistApp, OwnerHome, TravelerSearch, OwnerNotifScreen, VerifiedPill} from './ui';
 import CAPS from './captions.json';
@@ -141,6 +141,7 @@ const S3Inspect: React.FC<{L: Lay}> = ({L}) => {
         <span style={{transform: `scale(${ok > 0 ? pop(t, a, 0.35, 2.4) : 1})`}}>{ok > 0 ? <Check s={40} k={ok} /> : <span style={{display: 'inline-block', width: 36, height: 36, borderRadius: 18, border: '3px solid #d6d1ca'}} />}</span>
         <span style={{fontFamily: HEAD, fontWeight: 700, fontSize: L.land ? 30 : 32, color: C.ink}}>{name}</span></div>
       <div style={{position: 'absolute', right: 22, top: 22, padding: '8px 16px', borderRadius: 20, background: 'rgba(27,30,39,0.75)', color: '#fff', fontFamily: SANS, fontWeight: 600, fontSize: 20}}>{i + 1} / 13</div>
+      <div style={{position: 'absolute', left: 18, top: 18, display: 'flex', alignItems: 'center', gap: 10, padding: '6px 16px 6px 6px', borderRadius: 40, background: 'rgba(255,255,255,0.95)', boxShadow: '0 6px 18px rgba(0,0,0,0.15)'}}><AvatarHead d={L.land ? 50 : 54} /><span style={{fontFamily: HEAD, fontWeight: 700, fontSize: L.land ? 18 : 20, color: C.ink}}>Responsable Qualité</span></div>
       <div style={{position: 'absolute', inset: 0, background: '#fff', opacity: flash * 0.5}} />
     </div>
     <Dev L={L} kind="tablet"><ChecklistApp t={t} /></Dev>

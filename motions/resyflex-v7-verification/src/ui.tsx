@@ -3,6 +3,7 @@ import React from 'react';
 import {Img, staticFile} from 'remotion';
 import {C, HEAD, SANS, SERIF, T, ITEMS, itemAt, Check, clamp, prog, lerp, eOut, eIn, eInOut, pop, win} from './kit';
 import {StatusBar} from './phone';
+import {AvatarHead} from './people';
 
 // ------------------------------------------------------------------ icônes minimalistes (trait)
 export const Icon: React.FC<{name: string; s?: number; c?: string; w?: number}> = ({name, s = 40, c = C.ink, w = 1.8}) => {
@@ -117,6 +118,7 @@ export const ChecklistApp: React.FC<{t: number}> = ({t}) => {
       <Gauge p={p} size={104} done={done} />
       <div><div style={{display: 'flex', alignItems: 'center', gap: 8, fontFamily: HEAD, fontWeight: 700, fontSize: 21, color: C.ink}}><Img src={staticFile('img/logo-mark.png')} style={{width: 34}} />Vérification ResyFlex</div>
         <div style={{fontSize: 15, color: C.grey, marginTop: 4}}>Séjour Abidjan Classique · {nDone}/13 points</div></div>
+      <div style={{marginLeft: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4}}><AvatarHead d={60} /><span style={{fontSize: 11.5, fontWeight: 700, color: C.orD}}>R. Qualité</span></div>
     </div>
     <div style={{position: 'absolute', left: 16, right: 16, top: 140}}>
       {ITEMS.map(([name, ic], i) => {
@@ -191,7 +193,7 @@ export const TravelerSearch: React.FC<{t: number}> = ({t}) => {
           <VerifiedPill s={1.2} />
           <div style={{fontFamily: HEAD, fontWeight: 800, fontSize: 21, color: C.ink, marginTop: 14, lineHeight: 1.2}}>Contrôlée sur place par un Responsable Qualité ResyFlex</div>
           <div style={{fontSize: 15, color: C.grey, marginTop: 8, lineHeight: 1.4}}>Selon nos standards de qualité : équipements, propreté, sécurité et conformité des photos.</div>
-          <div style={{marginTop: 16, display: 'flex', alignItems: 'center', gap: 10, fontWeight: 700, fontSize: 16, color: C.green}}><Check s={26} />13 points contrôlés</div>
+          <div style={{marginTop: 14, display: 'flex', alignItems: 'center', gap: 12}}><AvatarHead d={52} /><div><div style={{fontWeight: 700, fontSize: 15, color: C.ink}}>Votre Responsable Qualité</div><div style={{display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 15, color: C.green, marginTop: 3}}><Check s={20} />13 points contrôlés</div></div></div>
         </div>
       </div> : null}
     </div> : null}
