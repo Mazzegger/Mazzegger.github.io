@@ -2,6 +2,7 @@
 import React from 'react';
 import {clamp, lerp, prog, eInOut} from './kit';
 import LOGO from './logo_mark_shapes.json';
+import {Img, staticFile} from 'remotion';
 
 export type Mood = 'neutral' | 'smile' | 'happy' | 'worried' | 'sad' | 'frustrated' | 'angry' | 'surprised' | 'suspicious';
 type MP = {bt: number; by: number; mc: number; mo: number; mw: number; wavy: number; asym: number; blush: number};
@@ -144,13 +145,12 @@ export const Person: React.FC<{who: Who; m: MP; blink?: number; look?: [number, 
     </svg>;
   };
 
-// médaillon de l'avatar du Responsable Qualité (tête seule, dans un cercle)
-export const AvatarHead: React.FC<{d: number; ring?: string; mood?: Mood}> = ({d, ring = '#f28c1b', mood = 'smile'}) => {
-  const k = d / 300;
-  return <div style={{position: 'relative', width: d, height: d, borderRadius: '50%', overflow: 'hidden', background: 'linear-gradient(160deg,#fff3e3,#ffd9ae)', boxShadow: `0 0 0 ${Math.max(2, d * 0.05)}px ${ring}`, flex: '0 0 auto'}}>
-    <div style={{position: 'absolute', left: -50 * k, top: -30 * k}}><Person who="qa" m={moodAt([[0, mood]], 1)} size={400 * k} /></div>
-  </div>;
-};
+// médaillon de l'avatar 3D du Responsable Qualité (tête seule, dans un cercle)
+export const AvatarHead: React.FC<{d: number; ring?: string; mood?: Mood}> = ({d, ring = '#f28c1b'}) => (
+  <div style={{position: 'relative', width: d, height: d, borderRadius: '50%', overflow: 'hidden', background: 'linear-gradient(160deg,#fff3e3,#ffd9ae)', boxShadow: `0 0 0 ${Math.max(2, d * 0.05)}px ${ring}`, flex: '0 0 auto'}}>
+    <Img src={staticFile('img/avatar/qa_tete.png')} style={{position: 'absolute', width: d * 1.22, left: -d * 0.11, top: d * 0.02}} />
+  </div>
+);
 
 // ================================================================== avatar du Responsable Qualité, style « Bitmoji » (volumes lisses, grosse tête)
 const QaAvatar: React.FC<{m: MP; blink: number; look: [number, number]; pose?: {c: [number, number]; h: [number, number]; p: Pose}; size: number; flip: boolean; style?: React.CSSProperties; outfit: Outfit; top: Top}> = ({m, blink, look, pose, size, flip, style, outfit, top}) => {

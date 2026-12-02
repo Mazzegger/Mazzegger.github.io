@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Img, staticFile, delayRender, continueRender} from 
 import {C, HEAD, SANS, SERIF, T, ITEMS, itemAt, Lay, PORTRAIT, LANDSCAPE, useT, clamp, prog, lerp, eOut, eIn, eInOut, eBack, pop, win, Abs, Check, B} from './kit';
 import {Person, moodAt, poseAt, blinkAt, Mood, Pose, Who, AvatarHead} from './people';
 import {Phone} from './phone';
+import {QA3D} from './qa3d';
 import {Icon, ListingCard, Medal, Tablet, ChecklistApp, OwnerHome, TravelerSearch, OwnerNotifScreen, VerifiedPill} from './ui';
 import CAPS from './captions.json';
 import SHAPES from './logo_mark_shapes.json';
@@ -100,19 +101,36 @@ const DoorScene: React.FC<{L: Lay; op: number}> = ({L, op}) => {
     <div style={{position: 'absolute', left: w * 0.5 - 70, top: 26, width: 140, height: 40, borderRadius: 20, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontFamily: HEAD, fontWeight: 700, fontSize: 16, color: C.orD, boxShadow: '0 6px 16px rgba(0,0,0,0.1)'}}><Img src={staticFile('img/logo-mark.png')} style={{width: 30}} />Résidence</div>
   </div>;
 };
+// grande entrée de résidence (décor de la visite)
+const DoorBig: React.FC<{x: number; y: number; w: number; h: number; op?: number}> = ({x, y, w, h, op = 1}) => (
+  <div style={{position: 'absolute', left: x, top: y, width: w, height: h, opacity: op}}>
+    <div style={{position: 'absolute', left: w * 0.22, top: 0, width: w * 0.56, height: h * 0.9, borderRadius: `${w * 0.28}px ${w * 0.28}px 0 0`, background: 'linear-gradient(180deg,#fff7e8,#ffd89e)', boxShadow: `inset 0 0 0 ${w * 0.035}px #c9824a`}} />
+    <div style={{position: 'absolute', left: w * 0.5 - 90, top: h * 0.05, width: 180, height: 48, borderRadius: 24, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontFamily: HEAD, fontWeight: 700, fontSize: 20, color: C.orD, boxShadow: '0 6px 16px rgba(0,0,0,0.1)'}}><Img src={staticFile('img/logo-mark.png')} style={{width: 36}} />Résidence</div>
+    <div style={{position: 'absolute', left: 0, top: h * 0.58, width: w * 0.15, height: h * 0.32, borderRadius: 60, background: '#7fbd69'}} />
+    <div style={{position: 'absolute', right: 0, top: h * 0.54, width: w * 0.16, height: h * 0.36, borderRadius: 60, background: '#6fae5e'}} />
+    <div style={{position: 'absolute', left: -80, right: -80, top: h * 0.88, height: h * 0.12, background: 'linear-gradient(180deg,#efcfa8,#f6dfc2)', borderRadius: 14}} />
+  </div>
+);
 const S2Visit: React.FC<{L: Lay}> = ({L}) => {
   const t = useT(); const k = sceneK(t, T.s2, T.s3 + 0.2); if (k <= 0) return null;
-  const pm: [number, Mood][] = [[0, 'smile'], [T.welcome, 'happy'], [T.welcome + 1.6, 'smile']];
-  const qm: [number, Mood][] = [[0, 'smile'], [T.greet, 'happy'], [T.greet + 1.6, 'smile']];
-  const pp: [number, Pose][] = [[0, 'none'], [T.welcome, 'wave'], [T.welcome + 1.4, 'none']];
-  const qp: [number, Pose][] = [[0, 'hold'], [T.greet, 'wave'], [T.greet + 1.3, 'hold']];
-  const qx = lerp(L.land ? 700 : 600, L.land ? 150 : 175, eOut(prog(t, T.arrive, T.arrive + 0.9)));
+  const walk: [number, number, number] = [T.arrive, T.arrive + 1.5, L.land ? 700 : 760];
+  if (L.land) {
+    return <div style={{position: 'absolute', inset: 0, opacity: k}}>
+      <DoorBig x={L.A.x + 60} y={L.A.y + 10} w={L.A.w - 120} h={L.A.h - 10} />
+      <QA3D t={t} x={L.A.x + L.A.w / 2 + 40} feetY={L.A.y + L.A.h - 18} h={750} walk={walk} seed={2} />
+      <Bubble t={t} a={T.greet} b={T.app + 1.4} x={L.A.x + L.A.w / 2 + 150} y={L.A.y + 40} w={360} text="Bonjour ! Responsable Qualité ResyFlex." tail="l" size={28} bg={C.or} color="#fff" />
+      <Bubble t={t} a={T.welcome} b={T.app + 1.6} x={L.A.x - 20} y={L.A.y + 260} text="Bienvenue !" tail="r" size={28} />
+      <Dev L={L} kind="tablet" k={eOut(prog(t, T.app - 0.3, T.app + 0.3))}><ChecklistApp t={t} /></Dev>
+    </div>;
+  }
+  // vertical : d'abord en pied devant la porte, puis il se place au-dessus de la tablette
+  const s = eInOut(prog(t, T.app - 0.5, T.app + 0.3));
+  const h = lerp(1180, 860, s), x = lerp(600, 330, s), feet = lerp(1770, 1215, s);
   return <div style={{position: 'absolute', inset: 0, opacity: k}}>
-    <DoorScene L={L} op={1} />
-    <Who1 L={L} who="partner" m={moodAt(pm, t)} pose={poseAt(pp, t)} look={[0.8, 0]} t={t} seed={3} dx={L.land ? -170 : -185} scale={0.72} />
-    <Who1 L={L} who="qa" m={moodAt(qm, t)} pose={poseAt(qp, t)} look={[-0.8, 0]} t={t} seed={6} dx={qx} scale={0.72} flip outfit="orange" top="polo" />
-    <Bubble t={t} a={T.greet} b={T.app + 0.9} x={L.A.x + L.A.w / 2 + (L.land ? 20 : 10)} y={L.A.y + (L.land ? 60 : 10)} w={L.land ? 400 : 380} text="Bonjour ! Responsable Qualité ResyFlex." tail="r" size={L.land ? 28 : 27} bg={C.or} color="#fff" />
-    <Bubble t={t} a={T.welcome} b={T.app + 1.2} x={L.A.x + (L.land ? 60 : 50)} y={L.A.y + (L.land ? 190 : 140)} text="Bienvenue !" tail="l" size={28} />
+    <DoorBig x={lerp(150, 330, s)} y={lerp(560, 300, s)} w={lerp(780, 600, s)} h={lerp(1160, 860, s)} op={1 - 0.35 * s} />
+    <QA3D t={t} x={x} feetY={feet} h={h} walk={walk} seed={2} />
+    <Bubble t={t} a={T.greet} b={T.app + 1.4} x={lerp(560, 470, s)} y={lerp(380, 250, s)} w={420} text="Bonjour ! Responsable Qualité ResyFlex." tail="l" size={30} bg={C.or} color="#fff" />
+    <Bubble t={t} a={T.welcome} b={T.app + 1.6} x={30} y={lerp(980, 560, s)} text="Bienvenue !" tail="l" size={30} />
     <Dev L={L} kind="tablet" k={eOut(prog(t, T.app - 0.3, T.app + 0.3))}><ChecklistApp t={t} /></Dev>
   </div>;
 };

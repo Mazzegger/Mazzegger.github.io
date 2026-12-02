@@ -1,31 +1,35 @@
 # Avatars des films ResyFlex
 
-## Responsable Qualité (avatar officiel, style « Bitmoji »)
-![planche](responsable_qualite_planche.jpg)
+## Responsable Qualité : avatar 3D officiel
+![planche](responsable_qualite_3d_planche.jpg)
 
-Personnage au rendu lisse et ombré, avec une grosse tête. Il est inspiré de la référence Bitmoji fournie par ResyFlex, mais entièrement redessiné : aucune image Snapchat n'est utilisée, car l'utilisation commerciale des Bitmoji est encadrée par Snap. C'est **lui qui joue le Responsable Qualité dans toutes les vidéos de vérification**.
+Avatar 3D fourni par ResyFlex (style Bitmoji), utilisé tel quel. C'est **lui qui joue le Responsable Qualité dans toutes les vidéos de vérification**.
 
-Ses traits :
-- peau brun chaud ;
-- coupe courte bouclée, contours nets au front, côtés dégradés ;
-- sourcils épais et arqués, grands yeux bruns en amande ;
-- fine moustache, bouc, liseré de barbe le long de la mâchoire.
+Retouches faites sur l'image d'origine (script `responsable_qualite_3d/make_avatar.py`) :
+- détourage du fond jaune ;
+- **vrai logo ResyFlex** (symbole + nom) à la place du logo d'origine, en suivant les plis du tissu ;
+- virgule Nike effacée des baskets : pas de marque tierce dans une publicité ResyFlex ;
+- versions **miroir** (logo toujours lisible) et **yeux fermés** (clignement) ;
+- **médaillon** de tête : `qa_tete.png`.
 
-## Tenues : le logo ResyFlex toujours bien visible
-Varier la tenue d'une vidéo à l'autre. La couleur du logo suit celle du vêtement :
+### Tenues
+Varier d'une vidéo à l'autre ; la couleur du logo s'adapte au vêtement.
 
-| Tenue | Logo | Texte |
+| Fichier | Polo | Logo |
 |---|---|---|
-| `orange` | symbole blanc | « ResyFlex » en blanc |
-| `white` | symbole orange | « Resy » encre + « Flex » orange |
-| `black` | symbole orange | « Resy » blanc + « Flex » orange |
+| `qa_blanc*.png` | blanc, col et manches verts (l'original) | symbole orange, « Resy » encre + « Flex » orange |
+| `qa_orange*.png` | orange, liserés clairs | blanc |
+| `qa_noir*.png` | noir, liserés orange | symbole orange, « Resy » blanc + « Flex » orange |
 
-Coupes : `polo` (col, boutons, logo sur la poitrine côté cœur) ou `tee` (t-shirt, grand logo centré).
+### Animation (Remotion) : `qa3d.tsx`
+```tsx
+<QA3D t={t} x={540} feetY={1760} h={1180} outfit="blanc" walk={[16.4, 17.9, 760]} />
+```
+- **Animation** : arrivée à petits pas (`walk` = début, fin, décalage de départ en px), respiration, léger balancement, clignement des yeux et ombre au sol.
+- **Fichiers** : les images vont dans `public/img/avatar/`.
+- **Médaillon** : `AvatarHead` affiche la tête dans un cercle.
 
-## Utilisation (Remotion)
-Le code est dans `people.tsx` (copie de référence), qui a besoin de `logo_mark_shapes.json` (le symbole officiel vectorisé).
-- Personnage entier : `<Person who="qa" outfit="white" top="tee" m={moodAt([[0, 'smile']], t)} pose={poseAt([[0, 'hold']], t)} size={440} />`.
-  - Humeurs : `neutral`, `smile`, `happy`, `surprised`, `worried`, `sad`, `frustrated`.
-  - Gestes : `none`, `hold`, `wave`, `thumb`, `present`, `chin`.
-  - Le logo reste lisible même si le personnage est retourné (`flip`).
-- Médaillon (tête seule) : `<AvatarHead d={60} />`.
+Une seule pose existe pour l'instant (main au menton, bras croisés). D'autres poses (salut de la main, tablette en main, pouce levé, montrer du doigt), générées de la même façon, permettraient de varier les gestes.
+
+## Les autres personnages
+Propriétaires, voyageurs, gérante : ils doivent passer dans ce même style 3D. Il faut pour cela des images de chacun, générées comme celle-ci, sur fond uni. En attendant, les films v6 et v7 utilisent encore les personnages illustrés de `people.tsx`.
