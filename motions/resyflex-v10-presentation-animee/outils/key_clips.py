@@ -2,6 +2,7 @@
 
 Matte calculé image par image en Python (distance à la couleur du fond mesurée sur les bords, en YCbCr), bords adoucis,
 suppression du débordement de couleur (spill) sur les contours, puis encodage VP9 yuva420p.
+Un plan réparé (wan_NN_repare.mp4, voir repare_plan09.py) remplace le plan brut.
 Chaque clip est recalé sur la voix du film par corrélation de son audio avec l'extrait envoyé (le modèle supprime ~0,19 s au début).
 usage : python3 key_clips.py <dossier des mp4 wan_NN.mp4> <segments.json> <plans_geometrie.json> <dossier public/clips> <clips.json> <dossier des extraits aNN.wav>
 """
@@ -81,6 +82,7 @@ clips = []
 for n in sorted(segs):
     src = os.path.join(SRC, f'wan_{n:02d}.mp4')
     if n == 13 and os.path.exists(os.path.join(SRC, 'wan_13x.mp4')): src = os.path.join(SRC, 'wan_13x.mp4')
+    if os.path.exists(os.path.join(SRC, f'wan_{n:02d}_repare.mp4')): src = os.path.join(SRC, f'wan_{n:02d}_repare.mp4')   # plan réparé (repare_plan09.py)
     if not os.path.exists(src): print('manque', src); continue
     w, h, fps, nf = probe(src); a0, b0 = segs[n]
     if src.endswith('13x.mp4'): b0 = 1e9

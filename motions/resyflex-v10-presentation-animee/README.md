@@ -14,7 +14,11 @@ Même film que la v9 (`../resyflex-v9-presentation/`) : même texte, mêmes écr
    - fond vert ou bleu retiré image par image, bords adoucis, reflets de couleur supprimés ;
    - export WebM VP9 avec transparence (`public/clips/`) ;
    - chaque plan est recalé au centième de seconde sur la voix du film, par corrélation du son : le modèle supprime environ 0,19 s au début de chaque extrait.
-5. **Montage** (`src/clips.tsx`, `src/Film.tsx`) : chaque plan est placé sur la tête de l'avatar, comme un tournage à deux caméras :
+5. **Réparation du plan 9** (`outils/repare_plan09.py` → `plans_ia/wan_09_repare.mp4`) :
+   - dans l'image de départ, l'épaule gauche manquait (fond vert entre le col et la main) ; quand la main descend, le modèle y faisait apparaître des éclaboussures orange et blanches ;
+   - le script repeint l'épaule dans chaque image (poitrine blanche, haut de manche orange, contour arrondi), en suivant le léger mouvement du torse ; la main et le téléphone restent devant ;
+   - regénérer le plan ne suffit pas : le modèle redonne la même vidéo pour les mêmes entrées.
+6. **Montage** (`src/clips.tsx`, `src/Film.tsx`) : chaque plan est placé sur la tête de l'avatar, comme un tournage à deux caméras :
    - **plan moyen et gros plan** alternent aux changements d'idée, avec une coupe franche et un léger zoom qui se pose ;
    - chaque nouveau plan commence sur un cadrage différent de la fin du précédent ;
    - en 9:16, l'avatar couvre toute la largeur : ses bras ne sont jamais coupés au milieu de l'image ;
@@ -72,6 +76,7 @@ Regénérer les plans animés (gratuit, mais la file d'attente de l'espace publi
 ```
 python3 outils/decoupe_voix.py ../resyflex-v9-presentation/voix/voix_off_piper.flac outils/segments.json voix_plans/
 python3 outils/generer_plans.py kit_flow voix_plans plans_ia        # ou seulement certains plans : … plans_ia 09 12
+python3 outils/repare_plan09.py plans_ia/wan_09.mp4 plans_ia/wan_09_repare.mp4
 python3 outils/key_clips.py plans_ia outils/segments.json kit_flow/plans_geometrie.json public/clips src/clips.json voix_plans/
 ```
 `outils/images_depart.py` refait les images de départ de `kit_flow/` à partir de la bibliothèque de poses.
