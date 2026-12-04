@@ -37,7 +37,7 @@ Script : `outils/key_clips.py`.
 - Le contour suit la luminance de l'image (filtre guidé), pas les blocs de couleur de la compression.
 - Les couleurs du bord sont reprises de l'intérieur de l'avatar : plus de liseré vert ni de halo.
 - Les reflets verts sont retirés partout, et l'image est légèrement accentuée.
-- Une ombre douce détache l'avatar du décor.
+- Au montage, une ombre douce détache l'avatar du décor (`src/clips.tsx`).
 
 ### 4. Passe de design
 - **Changements de partie** : un volet orange balaie tout l'écran, avec un titre géant (« ESPACE VOYAGEURS », puis « ESPACE PROPRIÉTAIRES »), et s'ouvre sur la suite. En v10, la course vers les propriétaires laissait voir un bloc orange sur un demi-avatar.
@@ -47,6 +47,9 @@ Script : `outils/key_clips.py`.
   - en 16:9, elles encadrent l'avatar au lieu de cacher son polo.
 - **Adresse du site** : « resy-flex.com » se tape lettre par lettre dans une barre de navigateur, au moment où la voix la dit, puis la touche « aller » est pressée. En v10, l'écran « Rendez-vous sur » restait presque vide.
 - **Gros plan en 9:16** : légèrement descendu, pour que les sous-titres ne mordent plus sur les cheveux.
+- **Pastille « Bienvenue chez vous ! »** : en v10, elle sortait à moitié de l'écran en 9:16 ; elle est maintenant centrée sous la carte.
+- **Panneaux** : un panneau de l'étape précédente (carte de la Côte d'Ivoire) ne réapparaît plus à l'ouverture du volet.
+- **Son** : chaque volet a son souffle et son impact, et la frappe de l'adresse fait entendre de petits clics de clavier puis la validation.
 
 ## Comment la voix est calée sur le film
 La nouvelle voix ne parle pas au même rythme que l'ancienne. Plutôt que de refaire toutes les animations, le montage les recale :
@@ -109,7 +112,8 @@ Le montage final (`voix/choix.json`) : les 22 phrases sont toutes comprises par 
 | `outils/score_wer.py`, `dnsmos.py`, `question_rise.py` | tests des voix |
 | `outils/repare_depart09.py` | réparation de l'image de départ du plan 9 |
 | `outils/key_clips.py` | détourage 1080p |
-| `plans_ia/` | vidéos brutes de Wan 2.2 S2V (720×1280) |
+| `plans_ia/` | vidéos brutes de Wan 2.2 S2V (720×1280) ; `wan_13x.mp4` = plan 13 prolongé jusqu'à la fin |
+| `src/` | le film (Remotion) : `Film.tsx` (montage, volets, adresse), `warp.json` (recalage), `captions.json`, `clips.json` |
 | `public/clips/` | plans détourés (WebM VP9 avec transparence, 1080×1920) |
 
 ## Refaire / modifier
@@ -123,8 +127,9 @@ python3 outils/recale.py voix ../resyflex-v9-presentation/voix/script.txt ../res
 npm run sounds
 python3 outils/build_audio.py voix/voix_off.flac ../resyflex-v9-presentation/audio/mixkit public/audio/mix.wav src/warp.json
 # plans animés (gratuit, file d'attente souvent d'une heure ou plus)
+cp -r ../resyflex-v10-presentation-animee/kit_flow kit_depart && cp kit/plan_09.png kit_depart/   # images de départ de la v10, plan 9 réparé
 python3 outils/decoupe_voix.py voix/voix_off.flac outils/segments.json voix_plans
-python3 outils/generer_plans.py <images de départ : ../resyflex-v10-presentation-animee/kit_flow + kit/plan_09.png> voix_plans plans_ia
+python3 outils/generer_plans.py kit_depart voix_plans plans_ia
 python3 outils/key_clips.py plans_ia outils/segments.json ../resyflex-v10-presentation-animee/kit_flow/plans_geometrie.json public/clips src/clips.json voix_plans
 # rendu
 npm run render            # 9:16
