@@ -1,0 +1,21 @@
+{
+  "name": "resyflex-motion-v10-presentation-animee",
+  "private": true,
+  "scripts": {
+    "sounds": "bash ../resyflex-v9-presentation/audio/fetch_mixkit.sh",
+    "audio": "python3 ../resyflex-v9-presentation/audio/build_audio.py ../resyflex-v9-presentation/voix/voix_off_piper.flac ../resyflex-v9-presentation/audio/mixkit public/audio/mix.wav",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Presentation ResyFlex_Presentation_anime_9x16.mp4 --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=256k",
+    "render:youtube": "remotion render src/index.ts PresentationYT ResyFlex_Presentation_anime_16x9.mp4 --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=256k"
+  },
+  "dependencies": {
+    "remotion": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/react": "^18.3.0"
+  }
+}

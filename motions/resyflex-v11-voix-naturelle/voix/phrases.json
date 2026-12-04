@@ -1,0 +1,134 @@
+[
+ {
+  "section": "intro",
+  "text": "Bonjour !",
+  "s": 1.2,
+  "e": 2.0
+ },
+ {
+  "section": "intro",
+  "text": "Je suis le Responsable Qualité de ResyFlex.",
+  "s": 2.447,
+  "e": 5.012
+ },
+ {
+  "section": "intro",
+  "text": "Laissez-moi vous présenter ResyFlex, la plateforme de réservation de résidences meublées en Côte d'Ivoire.",
+  "s": 5.628,
+  "e": 11.063
+ },
+ {
+  "section": "voyageur",
+  "text": "Vous êtes voyageur ?",
+  "s": 12.659,
+  "e": 13.901
+ },
+ {
+  "section": "voyageur",
+  "text": "Sur ResyFlex, vous trouvez des résidences vérifiées sur place, avec des photos fidèles et des informations claires.",
+  "s": 14.551,
+  "e": 20.671
+ },
+ {
+  "section": "voyageur",
+  "text": "Vous choisissez vos dates, et vous demandez la disponibilité.",
+  "s": 21.278,
+  "e": 24.645
+ },
+ {
+  "section": "voyageur",
+  "text": "Le propriétaire vous répond en dix minutes maximum.",
+  "s": 24.795,
+  "e": 27.661
+ },
+ {
+  "section": "voyageur",
+  "text": "Vous réglez un acompte de trente pour cent, par Mobile Money ou avec votre portefeuille ResyFlex.",
+  "s": 28.589,
+  "e": 34.16
+ },
+ {
+  "section": "voyageur",
+  "text": "Cet acompte est conservé par ResyFlex jusqu'à votre arrivée.",
+  "s": 34.37,
+  "e": 37.615
+ },
+ {
+  "section": "voyageur",
+  "text": "Le jour de votre arrivée, vous présentez simplement votre QR Code.",
+  "s": 37.755,
+  "e": 41.765
+ },
+ {
+  "section": "voyageur",
+  "text": "Vous réglez le solde, et votre séjour commence en toute sérénité.",
+  "s": 41.97,
+  "e": 45.49
+ },
+ {
+  "section": "proprietaire",
+  "text": "Vous êtes propriétaire ?",
+  "s": 46.504,
+  "e": 47.999
+ },
+ {
+  "section": "proprietaire",
+  "text": "ResyFlex est votre outil simple pour gérer vos biens et vos revenus.",
+  "s": 48.446,
+  "e": 52.046
+ },
+ {
+  "section": "proprietaire",
+  "text": "Chaque demande vous arrive par notification et par SMS.",
+  "s": 52.667,
+  "e": 56.052
+ },
+ {
+  "section": "proprietaire",
+  "text": "Vous confirmez en quelques secondes.",
+  "s": 56.504,
+  "e": 58.423
+ },
+ {
+  "section": "proprietaire",
+  "text": "À l'arrivée, vous scannez le QR Code du voyageur, et l'acompte est débloqué sur votre portefeuille ResyFlex.",
+  "s": 58.986,
+  "e": 65.411
+ },
+ {
+  "section": "proprietaire",
+  "text": "Vous pouvez le retirer à tout moment.",
+  "s": 65.997,
+  "e": 67.847
+ },
+ {
+  "section": "qualite",
+  "text": "Et moi, je viens vérifier votre résidence sur place.",
+  "s": 68.6,
+  "e": 72.12
+ },
+ {
+  "section": "qualite",
+  "text": "Une fois validée, elle obtient le badge Vérifiée, qui rassure les voyageurs.",
+  "s": 72.349,
+  "e": 77.154
+ },
+ {
+  "section": "fin",
+  "text": "ResyFlex.",
+  "s": 77.699,
+  "e": 78.634
+ },
+ {
+  "section": "fin",
+  "text": "Liberté, Confort et Sérénité.",
+  "s": 79.149,
+  "e": 81.251
+ },
+ {
+  "section": "fin",
+  "text": "Rendez-vous sur resy-flex point com !",
+  "s": 82.195,
+  "e": 84.205
+ }
+]
