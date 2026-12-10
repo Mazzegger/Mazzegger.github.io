@@ -1,0 +1,840 @@
+[
+ {
+  "s": 0.0,
+  "e": 1.28,
+  "words": [
+   {
+    "w": "Comment",
+    "s": 0.0,
+    "e": 0.32,
+    "key": false
+   },
+   {
+    "w": "ResyFlex",
+    "s": 0.32,
+    "e": 0.82,
+    "key": false
+   },
+   {
+    "w": "s'assure",
+    "s": 0.82,
+    "e": 1.28,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 1.28,
+  "e": 3.08,
+  "words": [
+   {
+    "w": "de",
+    "s": 1.28,
+    "e": 1.42,
+    "key": false
+   },
+   {
+    "w": "la",
+    "s": 1.42,
+    "e": 1.52,
+    "key": false
+   },
+   {
+    "w": "conformité",
+    "s": 1.52,
+    "e": 2.1,
+    "key": true
+   },
+   {
+    "w": "des",
+    "s": 2.1,
+    "e": 2.7,
+    "key": false
+   },
+   {
+    "w": "annonces",
+    "s": 2.7,
+    "e": 3.08,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 3.08,
+  "e": 3.94,
+  "words": [
+   {
+    "w": "sur",
+    "s": 3.08,
+    "e": 3.4,
+    "key": false
+   },
+   {
+    "w": "sa",
+    "s": 3.4,
+    "e": 3.54,
+    "key": false
+   },
+   {
+    "w": "plateforme ?",
+    "s": 3.54,
+    "e": 3.94,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 3.98,
+  "e": 4.92,
+  "words": [
+   {
+    "w": "Pour",
+    "s": 3.98,
+    "e": 4.06,
+    "key": false
+   },
+   {
+    "w": "assurer",
+    "s": 4.06,
+    "e": 4.34,
+    "key": false
+   },
+   {
+    "w": "la",
+    "s": 4.34,
+    "e": 4.46,
+    "key": false
+   },
+   {
+    "w": "conformité",
+    "s": 4.46,
+    "e": 4.92,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 4.92,
+  "e": 5.78,
+  "words": [
+   {
+    "w": "des",
+    "s": 4.92,
+    "e": 5.06,
+    "key": false
+   },
+   {
+    "w": "annonces",
+    "s": 5.06,
+    "e": 5.3,
+    "key": false
+   },
+   {
+    "w": "sur",
+    "s": 5.3,
+    "e": 5.42,
+    "key": false
+   },
+   {
+    "w": "sa",
+    "s": 5.42,
+    "e": 5.48,
+    "key": false
+   },
+   {
+    "w": "plateforme",
+    "s": 5.48,
+    "e": 5.78,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 5.88,
+  "e": 7.64,
+  "words": [
+   {
+    "w": "ResyFlex",
+    "s": 5.88,
+    "e": 6.3,
+    "key": false
+   },
+   {
+    "w": "fait",
+    "s": 6.3,
+    "e": 6.94,
+    "key": false
+   },
+   {
+    "w": "des",
+    "s": 6.94,
+    "e": 7.08,
+    "key": false
+   },
+   {
+    "w": "vérifications",
+    "s": 7.08,
+    "e": 7.64,
+    "key": true
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 7.94,
+  "e": 9.32,
+  "words": [
+   {
+    "w": "Il",
+    "s": 7.94,
+    "e": 8.4,
+    "key": false
+   },
+   {
+    "w": "y",
+    "s": 8.4,
+    "e": 8.46,
+    "key": false
+   },
+   {
+    "w": "a",
+    "s": 8.46,
+    "e": 8.54,
+    "key": false
+   },
+   {
+    "w": "deux",
+    "s": 8.54,
+    "e": 8.64,
+    "key": true
+   },
+   {
+    "w": "types",
+    "s": 8.64,
+    "e": 8.82,
+    "key": false
+   },
+   {
+    "w": "de",
+    "s": 8.82,
+    "e": 8.88,
+    "key": false
+   },
+   {
+    "w": "vérifications",
+    "s": 8.88,
+    "e": 9.32,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 9.58,
+  "e": 10.84,
+  "words": [
+   {
+    "w": "La",
+    "s": 9.58,
+    "e": 9.94,
+    "key": false
+   },
+   {
+    "w": "vérification",
+    "s": 9.94,
+    "e": 10.32,
+    "key": false
+   },
+   {
+    "w": "en",
+    "s": 10.32,
+    "e": 10.66,
+    "key": true
+   },
+   {
+    "w": "ligne",
+    "s": 10.66,
+    "e": 10.84,
+    "key": true
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 10.9,
+  "e": 12.72,
+  "words": [
+   {
+    "w": "qui",
+    "s": 10.9,
+    "e": 11.34,
+    "key": false
+   },
+   {
+    "w": "consiste",
+    "s": 11.34,
+    "e": 11.68,
+    "key": false
+   },
+   {
+    "w": "à",
+    "s": 11.68,
+    "e": 12.12,
+    "key": false
+   },
+   {
+    "w": "contrôler",
+    "s": 12.12,
+    "e": 12.72,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 12.72,
+  "e": 14.3,
+  "words": [
+   {
+    "w": "la",
+    "s": 12.72,
+    "e": 13.0,
+    "key": false
+   },
+   {
+    "w": "conformité",
+    "s": 13.0,
+    "e": 13.58,
+    "key": false
+   },
+   {
+    "w": "des",
+    "s": 13.58,
+    "e": 13.78,
+    "key": false
+   },
+   {
+    "w": "équipements",
+    "s": 13.78,
+    "e": 14.3,
+    "key": true
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 14.3,
+  "e": 14.94,
+  "words": [
+   {
+    "w": "de",
+    "s": 14.3,
+    "e": 14.56,
+    "key": false
+   },
+   {
+    "w": "l'annonce",
+    "s": 14.56,
+    "e": 14.94,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 15.06,
+  "e": 16.48,
+  "words": [
+   {
+    "w": "Et",
+    "s": 15.06,
+    "e": 15.36,
+    "key": false
+   },
+   {
+    "w": "la",
+    "s": 15.36,
+    "e": 15.42,
+    "key": false
+   },
+   {
+    "w": "vérification",
+    "s": 15.42,
+    "e": 15.76,
+    "key": false
+   },
+   {
+    "w": "physique",
+    "s": 15.76,
+    "e": 16.48,
+    "key": true
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 16.56,
+  "e": 17.54,
+  "words": [
+   {
+    "w": "qui",
+    "s": 16.56,
+    "e": 16.74,
+    "key": false
+   },
+   {
+    "w": "va",
+    "s": 16.74,
+    "e": 16.82,
+    "key": false
+   },
+   {
+    "w": "encore",
+    "s": 16.82,
+    "e": 16.96,
+    "key": false
+   },
+   {
+    "w": "plus",
+    "s": 16.96,
+    "e": 17.26,
+    "key": true
+   },
+   {
+    "w": "loin",
+    "s": 17.26,
+    "e": 17.54,
+    "key": true
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 17.54,
+  "e": 19.52,
+  "words": [
+   {
+    "w": "en",
+    "s": 17.54,
+    "e": 18.0,
+    "key": false
+   },
+   {
+    "w": "visitant",
+    "s": 18.0,
+    "e": 18.96,
+    "key": false
+   },
+   {
+    "w": "la",
+    "s": 18.96,
+    "e": 19.1,
+    "key": false
+   },
+   {
+    "w": "résidence",
+    "s": 19.1,
+    "e": 19.52,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 19.52,
+  "e": 20.18,
+  "words": [
+   {
+    "w": "de",
+    "s": 19.52,
+    "e": 19.64,
+    "key": false
+   },
+   {
+    "w": "manière",
+    "s": 19.64,
+    "e": 19.78,
+    "key": false
+   },
+   {
+    "w": "physique",
+    "s": 19.78,
+    "e": 20.18,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 20.18,
+  "e": 22.02,
+  "words": [
+   {
+    "w": "pour",
+    "s": 20.18,
+    "e": 20.84,
+    "key": false
+   },
+   {
+    "w": "contrôler",
+    "s": 20.84,
+    "e": 21.36,
+    "key": false
+   },
+   {
+    "w": "l'état",
+    "s": 21.36,
+    "e": 21.64,
+    "key": false
+   },
+   {
+    "w": "général",
+    "s": 21.64,
+    "e": 22.02,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 22.3,
+  "e": 23.7,
+  "words": [
+   {
+    "w": "l'environnement",
+    "s": 22.3,
+    "e": 23.14,
+    "key": false
+   },
+   {
+    "w": "immédiat",
+    "s": 23.14,
+    "e": 23.7,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 23.72,
+  "e": 25.02,
+  "words": [
+   {
+    "w": "les",
+    "s": 23.72,
+    "e": 23.98,
+    "key": false
+   },
+   {
+    "w": "équipements",
+    "s": 23.98,
+    "e": 24.5,
+    "key": false
+   },
+   {
+    "w": "et",
+    "s": 24.5,
+    "e": 24.84,
+    "key": false
+   },
+   {
+    "w": "tout",
+    "s": 24.84,
+    "e": 25.02,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 25.18,
+  "e": 25.88,
+  "words": [
+   {
+    "w": "Une",
+    "s": 25.18,
+    "e": 25.26,
+    "key": false
+   },
+   {
+    "w": "résidence",
+    "s": 25.26,
+    "e": 25.6,
+    "key": false
+   },
+   {
+    "w": "qui",
+    "s": 25.6,
+    "e": 25.72,
+    "key": false
+   },
+   {
+    "w": "a",
+    "s": 25.72,
+    "e": 25.8,
+    "key": false
+   },
+   {
+    "w": "été",
+    "s": 25.8,
+    "e": 25.88,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 25.88,
+  "e": 26.64,
+  "words": [
+   {
+    "w": "vérifiée",
+    "s": 25.88,
+    "e": 26.28,
+    "key": false
+   },
+   {
+    "w": "en",
+    "s": 26.28,
+    "e": 26.42,
+    "key": true
+   },
+   {
+    "w": "ligne",
+    "s": 26.42,
+    "e": 26.64,
+    "key": true
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 26.64,
+  "e": 27.68,
+  "words": [
+   {
+    "w": "a",
+    "s": 26.64,
+    "e": 26.82,
+    "key": false
+   },
+   {
+    "w": "un",
+    "s": 26.82,
+    "e": 26.98,
+    "key": false
+   },
+   {
+    "w": "badge",
+    "s": 26.98,
+    "e": 27.24,
+    "key": true
+   },
+   {
+    "w": "jaune",
+    "s": 27.24,
+    "e": 27.68,
+    "key": true
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 27.68,
+  "e": 28.66,
+  "words": [
+   {
+    "w": "de",
+    "s": 27.68,
+    "e": 27.92,
+    "key": false
+   },
+   {
+    "w": "pré-vérification",
+    "s": 27.92,
+    "e": 28.66,
+    "key": true
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 28.66,
+  "e": 29.96,
+  "words": [
+   {
+    "w": "Une",
+    "s": 28.66,
+    "e": 29.24,
+    "key": false
+   },
+   {
+    "w": "résidence",
+    "s": 29.24,
+    "e": 29.66,
+    "key": false
+   },
+   {
+    "w": "qui",
+    "s": 29.66,
+    "e": 29.82,
+    "key": false
+   },
+   {
+    "w": "a",
+    "s": 29.82,
+    "e": 29.86,
+    "key": false
+   },
+   {
+    "w": "été",
+    "s": 29.86,
+    "e": 29.96,
+    "key": false
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 29.96,
+  "e": 30.76,
+  "words": [
+   {
+    "w": "vérifiée",
+    "s": 29.96,
+    "e": 30.38,
+    "key": false
+   },
+   {
+    "w": "physiquement",
+    "s": 30.38,
+    "e": 30.76,
+    "key": true
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 30.76,
+  "e": 31.82,
+  "words": [
+   {
+    "w": "a",
+    "s": 30.76,
+    "e": 30.96,
+    "key": false
+   },
+   {
+    "w": "un",
+    "s": 30.96,
+    "e": 31.1,
+    "key": false
+   },
+   {
+    "w": "badge",
+    "s": 31.1,
+    "e": 31.36,
+    "key": true
+   },
+   {
+    "w": "vert",
+    "s": 31.36,
+    "e": 31.82,
+    "key": true
+   }
+  ],
+  "tag": null
+ },
+ {
+  "s": 32.0,
+  "e": 32.76,
+  "words": [
+   {
+    "w": "Avec",
+    "s": 32.0,
+    "e": 32.28,
+    "key": false
+   },
+   {
+    "w": "ResyFlex",
+    "s": 32.28,
+    "e": 32.76,
+    "key": false
+   }
+  ],
+  "tag": "tagline"
+ },
+ {
+  "s": 32.92,
+  "e": 33.92,
+  "words": [
+   {
+    "w": "ce",
+    "s": 32.92,
+    "e": 33.42,
+    "key": false
+   },
+   {
+    "w": "que",
+    "s": 33.42,
+    "e": 33.54,
+    "key": false
+   },
+   {
+    "w": "vous",
+    "s": 33.54,
+    "e": 33.64,
+    "key": false
+   },
+   {
+    "w": "voyez",
+    "s": 33.64,
+    "e": 33.92,
+    "key": true
+   }
+  ],
+  "tag": "tagline"
+ },
+ {
+  "s": 33.92,
+  "e": 34.96,
+  "words": [
+   {
+    "w": "est",
+    "s": 33.92,
+    "e": 34.26,
+    "key": false
+   },
+   {
+    "w": "ce",
+    "s": 34.26,
+    "e": 34.38,
+    "key": false
+   },
+   {
+    "w": "que",
+    "s": 34.38,
+    "e": 34.5,
+    "key": false
+   },
+   {
+    "w": "vous",
+    "s": 34.5,
+    "e": 34.66,
+    "key": false
+   },
+   {
+    "w": "trouvez",
+    "s": 34.66,
+    "e": 34.96,
+    "key": true
+   }
+  ],
+  "tag": "tagline"
+ }
+]
