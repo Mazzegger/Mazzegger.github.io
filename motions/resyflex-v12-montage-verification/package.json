@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts Verification ResyFlex_Verification_v12_9x16.mp4 --codec=h264 --crf=17 --audio-codec=aac --audio-bitrate=256k --color-space=bt709"
+    "render": "remotion render src/index.ts Verification ResyFlex_Verification_v12_9x16.mp4 --codec=h264 --crf=17 --audio-codec=aac --audio-bitrate=256k --color-space=bt709",
+    "render:4x5": "remotion render src/index.ts Verification45 ResyFlex_Verification_v12_4x5.mp4 --codec=h264 --crf=17 --audio-codec=aac --audio-bitrate=256k --color-space=bt709"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.547",

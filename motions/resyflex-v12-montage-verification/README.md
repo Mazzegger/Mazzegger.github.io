@@ -2,7 +2,9 @@
 
 Montage de la vidéo face caméra fournie (`IMG_4475.MOV`, exportée de CapCut, 41 s). La prise et la voix sont celles d'origine. Tout l'habillage a été refait.
 
-**Vidéo** : [`ResyFlex_Verification_v12_9x16.mp4`](ResyFlex_Verification_v12_9x16.mp4). Format vertical 9:16 (1080×1920), 30 images/s, 40 s. Le son est à −14 LUFS, le niveau standard des réseaux sociaux.
+**Vidéos** (30 images/s, 40 s, son à −14 LUFS, le niveau standard des réseaux sociaux) :
+- **vertical 9:16** (1080×1920), pour TikTok, Reels et Stories : [`ResyFlex_Verification_v12_9x16.mp4`](ResyFlex_Verification_v12_9x16.mp4)
+- **4:5** (1080×1350), pour le fil Instagram et Facebook : [`ResyFlex_Verification_v12_4x5.mp4`](ResyFlex_Verification_v12_4x5.mp4)
 
 Principe : peu d'éléments à la fois. Il y en a un seul à lire en plus des sous-titres, et il arrive sur le mot que dit la voix.
 
@@ -38,6 +40,14 @@ Principe : peu d'éléments à la fois. Il y en a un seul à lire en plus des so
 - **Musique** : « Close Up » (Mixkit). Elle est démarrée de façon que sa vraie fin tombe juste avant l'impact du logo, sans coupe. Elle descend automatiquement sous la voix et remonte pour la fin.
 - **31 effets discrets**, chacun calé sur son animation (sur l'attaque ou le sommet du son, pas sur son début) : souffles sur les coupes et les changements de partie, petits « pops » sur les pastilles, clics sur les coches, scintillement et pop quand un badge sort de l'écran, impact sur « trouvez », montée puis impact sur le logo.
 
+## Version 4:5
+Ce n'est pas un recadrage du 9:16 : c'est le même film, avec le même minutage, le même son et les mêmes animations, mais chaque élément est replacé pour 1350 px de haut (`LAYOUTS` dans `src/kit.tsx`).
+- **Cadrage** : le visage est remonté au tiers haut ; les plans de coupe sont centrés.
+- **Pastilles** : au-dessus de la casquette.
+- **Liste cochée** : un peu plus petite, elle prend la place de la pastille « 2 Vérification physique » pour ne jamais couvrir le visage.
+- **Téléphone, badges, phrase finale et carton de fin** : redimensionnés et recentrés.
+- **Sous-titres** : en bas, avec une marge de 80 px.
+
 ## Fabrication
 | Étape | Outil | Fichier |
 |---|---|---|
@@ -55,7 +65,8 @@ npm i                                                       # remotion 4.0.547 (
 python3 outils/prepare_video.py IMG_4475.MOV public/source.mp4
 bash outils/voix.sh IMG_4475.MOV travail/
 python3 outils/build_audio.py travail/voice_proc.wav close-up.mp3 sons_mixkit_48k/ public/audio/mix.wav
-npx remotion render src/index.ts Verification ResyFlex_Verification_v12_9x16.mp4 --crf=17 --audio-bitrate=256k --color-space=bt709
+npm run render          # 9:16
+npm run render:4x5      # 4:5
 ```
 
 **Non inclus dans le dépôt :**

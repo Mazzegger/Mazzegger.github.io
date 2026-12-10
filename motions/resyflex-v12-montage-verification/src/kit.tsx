@@ -1,8 +1,8 @@
 // Outils communs du montage « Comment ResyFlex vérifie ses annonces » (v12).
 import React from 'react';
-import {Easing, useCurrentFrame} from 'remotion';
+import {Easing, useCurrentFrame, useVideoConfig} from 'remotion';
 
-export const FPS = 30, DUR = 40.0, W = 1080, H = 1920;
+export const FPS = 30, DUR = 40.0, W = 1080, H = 1920, SRC_H = 1920;
 export const useT = () => useCurrentFrame() / FPS;
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const prog = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
@@ -40,6 +40,22 @@ export const SHOTS: Shot[] = [
   {a: 32.2, b: 35.45, src: 32.2, kind: 'T', z: [1.12, 1.34]},
 ];
 export const FACE = {x: 540, y: 940};
+
+// ------------------------------------------------------------------ mise en page par format (même film, même minutage)
+export type Lay = {
+  H: number; vidY: {face: number; broll: number}; mTy: number;
+  cap: number; chipY: [number, number]; ckTop: number; ckScale: number; ckReplacesChip: boolean;
+  phone: {PW: number; Y0: number; TY: number; liftY: number; lab: number};
+  tag: number; out: {logo: number; badges: number; url: number};
+};
+export const LAYOUTS: Record<'9x16' | '4x5', Lay> = {
+  '9x16': {H: 1920, vidY: {face: 0, broll: 0}, mTy: -90, cap: 1268, chipY: [300, 412], ckTop: 428, ckScale: 1, ckReplacesChip: false,
+    phone: {PW: 520, Y0: 170, TY: 700, liftY: 560, lab: 668}, tag: 1150, out: {logo: 640, badges: 920, url: 1090}},
+  // 4:5 (1080 × 1350) : visage remonté au tiers haut, pastilles au-dessus de la casquette, la liste prend la place de la pastille 2
+  '4x5': {H: 1350, vidY: {face: -340, broll: -285}, mTy: 0, cap: 1095, chipY: [48, 156], ckTop: 48, ckScale: 0.82, ckReplacesChip: true,
+    phone: {PW: 470, Y0: 46, TY: 520, liftY: 410, lab: 518}, tag: 1000, out: {logo: 380, badges: 660, url: 830}},
+};
+export const useLay = () => LAYOUTS[useVideoConfig().height === 1350 ? '4x5' : '9x16'];
 
 // ------------------------------------------------------------------ temps forts (mots de la voix, transcription Whisper)
 export const T = {
