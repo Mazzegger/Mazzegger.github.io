@@ -1,0 +1,698 @@
+[
+ {
+  "mixkit_id": "2623",
+  "cue": 0.05,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 0.05,
+  "gain_db": -20
+ },
+ {
+  "mixkit_id": "2356",
+  "cue": 0.6,
+  "mode": "hit",
+  "sync": 0.034,
+  "placed": 0.566,
+  "gain_db": -16
+ },
+ {
+  "mixkit_id": "2655",
+  "cue": 4.76,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 4.76,
+  "gain_db": -11
+ },
+ {
+  "mixkit_id": "1464",
+  "cue": 4.6,
+  "mode": "peak",
+  "sync": 0.102,
+  "placed": 4.498,
+  "gain_db": -15
+ },
+ {
+  "mixkit_id": "2150",
+  "cue": 7.52,
+  "mode": "hit",
+  "sync": 0.114,
+  "placed": 7.406,
+  "gain_db": -11
+ },
+ {
+  "mixkit_id": "2568",
+  "cue": 8.95,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 8.95,
+  "gain_db": -14
+ },
+ {
+  "mixkit_id": "166",
+  "cue": 9.3,
+  "mode": "peak",
+  "sync": 0.334,
+  "placed": 8.966,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2862",
+  "cue": 12.3,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 12.3,
+  "gain_db": -14
+ },
+ {
+  "mixkit_id": "2364",
+  "cue": 13.6,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 13.6,
+  "gain_db": -14
+ },
+ {
+  "mixkit_id": "1464",
+  "cue": 14.95,
+  "mode": "peak",
+  "sync": 0.102,
+  "placed": 14.848,
+  "gain_db": -15
+ },
+ {
+  "mixkit_id": "2357",
+  "cue": 15.0,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 15.0,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2568",
+  "cue": 15.7,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 15.7,
+  "gain_db": -19
+ },
+ {
+  "mixkit_id": "1063",
+  "cue": 16.3,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 16.3,
+  "gain_db": -15
+ },
+ {
+  "mixkit_id": "498",
+  "cue": 17.4,
+  "mode": "hit",
+  "sync": 0.04,
+  "placed": 17.36,
+  "gain_db": -12
+ },
+ {
+  "mixkit_id": "2870",
+  "cue": 19.16,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 19.16,
+  "gain_db": -10
+ },
+ {
+  "mixkit_id": "2586",
+  "cue": 19.2,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 19.2,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2568",
+  "cue": 21.25,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 21.25,
+  "gain_db": -12
+ },
+ {
+  "mixkit_id": "2627",
+  "cue": 21.6,
+  "mode": "peak",
+  "sync": 0.254,
+  "placed": 21.346,
+  "gain_db": -15
+ },
+ {
+  "mixkit_id": "1393",
+  "cue": 23.66,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 23.66,
+  "gain_db": -13
+ },
+ {
+  "mixkit_id": "166",
+  "cue": 25.1,
+  "mode": "peak",
+  "sync": 0.334,
+  "placed": 24.766,
+  "gain_db": -15
+ },
+ {
+  "mixkit_id": "2357",
+  "cue": 25.3,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 25.3,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2357",
+  "cue": 25.62,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 25.62,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2357",
+  "cue": 25.94,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 25.94,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2357",
+  "cue": 26.26,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 26.26,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2357",
+  "cue": 26.580000000000002,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 26.58,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "175",
+  "cue": 27.08,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 27.08,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2568",
+  "cue": 27.6,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 27.6,
+  "gain_db": -19
+ },
+ {
+  "mixkit_id": "2568",
+  "cue": 28.2,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 28.2,
+  "gain_db": -19
+ },
+ {
+  "mixkit_id": "2568",
+  "cue": 29.64,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 29.64,
+  "gain_db": -10
+ },
+ {
+  "mixkit_id": "1464",
+  "cue": 29.9,
+  "mode": "peak",
+  "sync": 0.102,
+  "placed": 29.798,
+  "gain_db": -14
+ },
+ {
+  "mixkit_id": "166",
+  "cue": 30.95,
+  "mode": "peak",
+  "sync": 0.334,
+  "placed": 30.616,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2354",
+  "cue": 33.0,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 33.0,
+  "gain_db": -8
+ },
+ {
+  "mixkit_id": "2356",
+  "cue": 35.86,
+  "mode": "hit",
+  "sync": 0.034,
+  "placed": 35.826,
+  "gain_db": -9
+ },
+ {
+  "mixkit_id": "2364",
+  "cue": 37.0,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 37.0,
+  "gain_db": -18
+ },
+ {
+  "mixkit_id": "2865",
+  "cue": 38.24,
+  "mode": "hit",
+  "sync": 0.006,
+  "placed": 38.234,
+  "gain_db": -8
+ },
+ {
+  "mixkit_id": "2870",
+  "cue": 40.5,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 40.5,
+  "gain_db": -8
+ },
+ {
+  "mixkit_id": "3062",
+  "cue": 40.5,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 40.5,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "3005",
+  "cue": 42.64,
+  "mode": "hit",
+  "sync": 0.01,
+  "placed": 42.63,
+  "gain_db": -16
+ },
+ {
+  "mixkit_id": "2297",
+  "cue": 45.0,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 45.0,
+  "gain_db": -15
+ },
+ {
+  "mixkit_id": "2568",
+  "cue": 47.5,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 47.5,
+  "gain_db": -12
+ },
+ {
+  "mixkit_id": "1464",
+  "cue": 47.8,
+  "mode": "peak",
+  "sync": 0.102,
+  "placed": 47.698,
+  "gain_db": -15
+ },
+ {
+  "mixkit_id": "2582",
+  "cue": 48.8,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 48.8,
+  "gain_db": -19
+ },
+ {
+  "mixkit_id": "2582",
+  "cue": 49.2,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 49.2,
+  "gain_db": -19
+ },
+ {
+  "mixkit_id": "2582",
+  "cue": 49.6,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 49.6,
+  "gain_db": -19
+ },
+ {
+  "mixkit_id": "2364",
+  "cue": 49.62,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 49.62,
+  "gain_db": -14
+ },
+ {
+  "mixkit_id": "2364",
+  "cue": 51.4,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 51.4,
+  "gain_db": -14
+ },
+ {
+  "mixkit_id": "2150",
+  "cue": 53.72,
+  "mode": "hit",
+  "sync": 0.114,
+  "placed": 53.606,
+  "gain_db": -10
+ },
+ {
+  "mixkit_id": "498",
+  "cue": 53.8,
+  "mode": "hit",
+  "sync": 0.04,
+  "placed": 53.76,
+  "gain_db": -11
+ },
+ {
+  "mixkit_id": "2586",
+  "cue": 55.45,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 55.45,
+  "gain_db": -11
+ },
+ {
+  "mixkit_id": "2350",
+  "cue": 56.2,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 56.2,
+  "gain_db": -11
+ },
+ {
+  "mixkit_id": "2865",
+  "cue": 58.45,
+  "mode": "hit",
+  "sync": 0.006,
+  "placed": 58.444,
+  "gain_db": -11
+ },
+ {
+  "mixkit_id": "1530",
+  "cue": 61.12,
+  "mode": "peak",
+  "sync": 0.35,
+  "placed": 60.77,
+  "gain_db": -11
+ },
+ {
+  "mixkit_id": "2357",
+  "cue": 61.169999999999995,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 61.17,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "1530",
+  "cue": 62.86,
+  "mode": "peak",
+  "sync": 0.35,
+  "placed": 62.51,
+  "gain_db": -11
+ },
+ {
+  "mixkit_id": "2357",
+  "cue": 62.91,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 62.91,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "1530",
+  "cue": 63.8,
+  "mode": "peak",
+  "sync": 0.35,
+  "placed": 63.45,
+  "gain_db": -11
+ },
+ {
+  "mixkit_id": "2357",
+  "cue": 63.849999999999994,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 63.85,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2627",
+  "cue": 65.2,
+  "mode": "peak",
+  "sync": 0.254,
+  "placed": 64.946,
+  "gain_db": -11
+ },
+ {
+  "mixkit_id": "2655",
+  "cue": 65.2,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 65.2,
+  "gain_db": -15
+ },
+ {
+  "mixkit_id": "110",
+  "cue": 66.6,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 66.6,
+  "gain_db": -13
+ },
+ {
+  "mixkit_id": "2356",
+  "cue": 68.66,
+  "mode": "hit",
+  "sync": 0.034,
+  "placed": 68.626,
+  "gain_db": -14
+ },
+ {
+  "mixkit_id": "1464",
+  "cue": 70.64,
+  "mode": "peak",
+  "sync": 0.102,
+  "placed": 70.538,
+  "gain_db": -16
+ },
+ {
+  "mixkit_id": "678",
+  "cue": 68.0,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 68.0,
+  "gain_db": -21
+ },
+ {
+  "mixkit_id": "2847",
+  "cue": 72.78,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 72.78,
+  "gain_db": -11
+ },
+ {
+  "mixkit_id": "3116",
+  "cue": 74.6,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 74.6,
+  "gain_db": -8
+ },
+ {
+  "mixkit_id": "1992",
+  "cue": 76.96,
+  "mode": "hit",
+  "sync": 0.0,
+  "placed": 76.96,
+  "gain_db": -8
+ },
+ {
+  "mixkit_id": "1993",
+  "cue": 77.05,
+  "mode": "hit",
+  "sync": 0.078,
+  "placed": 76.972,
+  "gain_db": -15
+ },
+ {
+  "mixkit_id": "2865",
+  "cue": 81.24,
+  "mode": "hit",
+  "sync": 0.006,
+  "placed": 81.234,
+  "gain_db": -12
+ },
+ {
+  "mixkit_id": "498",
+  "cue": 81.0,
+  "mode": "hit",
+  "sync": 0.04,
+  "placed": 80.96,
+  "gain_db": -15
+ },
+ {
+  "mixkit_id": "2838",
+  "cue": 83.5,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 83.5,
+  "gain_db": -8
+ },
+ {
+  "mixkit_id": "1558",
+  "cue": 84.3,
+  "mode": "hit",
+  "sync": 0.58,
+  "placed": 83.72,
+  "gain_db": -12
+ },
+ {
+  "mixkit_id": "3062",
+  "cue": 84.44,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 84.44,
+  "gain_db": -14
+ },
+ {
+  "mixkit_id": "2256",
+  "cue": 84.6,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 84.6,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2620",
+  "cue": 87.85,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 87.85,
+  "gain_db": -14
+ },
+ {
+  "mixkit_id": "2150",
+  "cue": 88.4,
+  "mode": "hit",
+  "sync": 0.114,
+  "placed": 88.286,
+  "gain_db": -16
+ },
+ {
+  "mixkit_id": "2150",
+  "cue": 89.3,
+  "mode": "hit",
+  "sync": 0.114,
+  "placed": 89.186,
+  "gain_db": -16
+ },
+ {
+  "mixkit_id": "2297",
+  "cue": 89.0,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 89.0,
+  "gain_db": -17
+ },
+ {
+  "mixkit_id": "2589",
+  "cue": 92.4,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 92.4,
+  "gain_db": -12
+ },
+ {
+  "mixkit_id": "2586",
+  "cue": 92.6,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 92.6,
+  "gain_db": -15
+ },
+ {
+  "mixkit_id": "1492",
+  "cue": 97.2,
+  "mode": "peak",
+  "sync": 1.08,
+  "placed": 96.12,
+  "gain_db": -10
+ },
+ {
+  "mixkit_id": "3005",
+  "cue": 97.8,
+  "mode": "hit",
+  "sync": 0.01,
+  "placed": 97.79,
+  "gain_db": -16
+ },
+ {
+  "mixkit_id": "3005",
+  "cue": 97.92,
+  "mode": "hit",
+  "sync": 0.01,
+  "placed": 97.91,
+  "gain_db": -16
+ },
+ {
+  "mixkit_id": "3005",
+  "cue": 98.03999999999999,
+  "mode": "hit",
+  "sync": 0.01,
+  "placed": 98.03,
+  "gain_db": -16
+ },
+ {
+  "mixkit_id": "3005",
+  "cue": 98.16,
+  "mode": "hit",
+  "sync": 0.01,
+  "placed": 98.15,
+  "gain_db": -16
+ },
+ {
+  "mixkit_id": "2901",
+  "cue": 98.1,
+  "mode": "hit",
+  "sync": 1.404,
+  "placed": 96.696,
+  "gain_db": -8
+ },
+ {
+  "mixkit_id": "3062",
+  "cue": 98.1,
+  "mode": "start",
+  "sync": 0.0,
+  "placed": 98.1,
+  "gain_db": -12
+ },
+ {
+  "mixkit_id": "2356",
+  "cue": 101.2,
+  "mode": "hit",
+  "sync": 0.034,
+  "placed": 101.166,
+  "gain_db": -16
+ }
+]

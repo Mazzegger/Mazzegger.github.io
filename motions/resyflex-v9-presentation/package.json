@@ -1,0 +1,21 @@
+{
+  "name": "resyflex-motion-v9-presentation",
+  "private": true,
+  "scripts": {
+    "sounds": "bash audio/fetch_mixkit.sh",
+    "audio": "python3 audio/build_audio.py voix/voix_off_piper.flac audio/mixkit public/audio/mix.wav",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Presentation ResyFlex_Presentation_9x16.mp4 --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=256k",
+    "render:youtube": "remotion render src/index.ts PresentationYT ResyFlex_Presentation_16x9.mp4 --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=256k"
+  },
+  "dependencies": {
+    "remotion": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/react": "^18.3.0"
+  }
+}
